@@ -284,7 +284,15 @@ impl Upscaler {
         {
             return None;
         }
-        let instance = wgpu::Instance::default();
+        // The compositor's first hardware rung, never wgpu's defaults:
+        // those ask every API wgpu was built with, OpenGL on Windows
+        // included, and leave DX12's shader compiler to whichever
+        // dxcompiler.dll is on PATH (see `crate::gpu::instance_for`).
+        let rung = crate::WgpuCompositor::rungs()
+            .into_iter()
+            .find(|rung| !rung.software)?;
+        let instance = crate::gpu::instance_for(rung);
+
         let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
             power_preference: wgpu::PowerPreference::HighPerformance,
             ..Default::default()

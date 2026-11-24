@@ -389,9 +389,61 @@ pub fn instance_flags() -> wgpu::InstanceFlags {
     (wgpu::InstanceFlags::default() - wgpu::InstanceFlags::VALIDATION_INDIRECT_CALL).with_env()
 }
 
+/// The flags a rung's instance is made with: [`instance_flags`], and on
+/// Windows' software renderer (WARP) shaders compiled without the
+/// compiler's optimisations. Optimised, one of the compositor's shaders
+/// made WARP remove the device on the first frame it drew, every time,
+/// in every build that ships - the tests, built for debugging, compile
+/// unoptimised and never saw it. CI's runner, which has no GPU, showed it:
+/// with calls into the device one thread at a time, the debug layer,
+/// hardware coding and logging each tried on and off, the export drew on
+/// WARP only when the shaders were left unoptimised (#824). WARP compiles
+/// every shader again for the CPU with its own optimiser, so little is
+/// lost. `CONCAT_WARP_SHADERS=optimised`
+/// compiles them as on a GPU, for CI's runs that look for the shader.
+fn rung_flags(software: bool) -> wgpu::InstanceFlags {
+    let flags = instance_flags();
+    if cfg!(windows) && software && !warp_shaders_optimised() {
+        flags | wgpu::InstanceFlags::DEBUG
+    } else {
+        flags
+    }
+}
+
+/// The wgpu instance a device on `rung` is asked of: its APIs, its flags
+/// ([`rung_flags`]), the memory budget, and FXC for DX12's shaders.
+pub(crate) fn instance_for(rung: Rung) -> wgpu::Instance {
+    let mut descriptor = wgpu::InstanceDescriptor {
+        backends: rung.backends,
+        flags: rung_flags(rung.software),
+        memory_budget_thresholds: memory_budget(),
+        ..wgpu::InstanceDescriptor::new_without_display_handle()
+    };
+    // FXC, never wgpu's default `Auto`: Concat ships no dxcompiler.dll,
+    // so `Auto` loads whichever one Windows finds on PATH - Obsidian's or
+    // another Electron app's - and a build that does not match wgpu, or
+    // needs instructions the CPU lacks, kills the process at the first
+    // shader (0xc000001d). FXC is in System32 and is what every machine
+    // without a stray DXC already compiles with (#418). WGPU_DX12_COMPILER
+    // still picks another, for trying DXC on a real GPU (#297).
+    descriptor.backend_options.dx12.shader_compiler =
+        wgpu::Dx12Compiler::from_env().unwrap_or(wgpu::Dx12Compiler::Fxc);
+    wgpu::Instance::new(descriptor)
+}
+
+/// Whether `CONCAT_WARP_SHADERS=optimised` asks for WARP's shaders to be
+/// compiled as a GPU's are; see [`rung_flags`].
+fn warp_shaders_optimised() -> bool {
+    std::env::var("CONCAT_WARP_SHADERS").is_ok_and(|value| {
+        let value = value.trim();
+        value.eq_ignore_ascii_case("optimised") || value.eq_ignore_ascii_case("optimized")
+    })
+}
+
 /// Refuse allocations at 95% of the adapter budget and report device loss
 /// at 99%, allowing existing export recovery to handle memory exhaustion.
 /// These thresholds are used by Vulkan and Direct3D 12; Metal ignores them.
+
 pub const MEMORY_BUDGET: wgpu::MemoryBudgetThresholds = wgpu::MemoryBudgetThresholds {
     for_resource_creation: Some(95),
     for_device_loss: Some(99),
@@ -1278,7 +1330,7 @@ impl WgpuCompositor {
     }
 
     /// [`WgpuCompositor::new`]'s order of asking: the platform's own API,
-    /// then every API wgpu was built with. `software_only` leaves the
+    /// then, except on Windows, every API wgpu was built with. `software_only` leaves the
     /// hardware adapters out.
     fn own_api_first(software_only: bool) -> Option<Self> {
         Self::rungs_for(software_only)
@@ -1317,8 +1369,18 @@ impl WgpuCompositor {
         } else {
             &[false, true]
         };
-        [own, wgpu::Backends::all()]
-            .into_iter()
+        // Then every API wgpu was built with - but not on Windows, where
+        // that adds OpenGL alone, and OpenGL there is a driver's least-run
+        // path: an MCP preview whose DX12 adapters both failed stepped onto
+        // NVIDIA's GL driver and died in it with the whole process (#875).
+        // Below DX12's two the CPU draws instead, slower, and says so.
+        let apis: &[wgpu::Backends] = if cfg!(windows) {
+            &[own]
+        } else {
+            &[own, wgpu::Backends::all()]
+        };
+        apis.iter()
+            .copied()
             .flat_map(|backends| {
                 choices
                     .iter()
@@ -1331,6 +1393,7 @@ impl WgpuCompositor {
     /// opens no device there.
     pub fn on_rung(rung: Rung) -> Option<Self> {
         let Rung { backends, software } = rung;
+<<<<<<< HEAD
         let mut descriptor = wgpu::InstanceDescriptor {
             backends,
             flags: instance_flags(),
@@ -1347,6 +1410,9 @@ impl WgpuCompositor {
         descriptor.backend_options.dx12.shader_compiler =
             wgpu::Dx12Compiler::from_env().unwrap_or(wgpu::Dx12Compiler::Fxc);
         let instance = wgpu::Instance::new(descriptor);
+=======
+        let instance = instance_for(rung);
+>>>>>>> e5dc38f9 (fix(gpu): on Windows a preview whose DX12 adapters fail goes to the CPU, never to OpenGL (#875))
         {
             let adapter =
                 match pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
