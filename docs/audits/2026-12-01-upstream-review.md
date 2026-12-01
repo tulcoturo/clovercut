@@ -1,0 +1,46 @@
+# Concat comparison and selective integration — 1 December 2026
+
+Compared Clovercut `fd6f1743` (0.2.7) with Concat `437d635d`, fetched on 1 December. The previous delta ended at `a7cda105`. Work is on `integration/upstream-2026-12-01`; this does not change the release version or publish a release.
+
+## Inventory and scope
+
+Ancestry before integration: **506 ahead / 688 behind**. Those numbers count commits, including merges, already adapted changes and upstream repository policy; they do not count missing features.
+
+The new delta contains **265 non-merge commits**. The [complete inventory](data/2026-12-01-upstream-review.json) records titles and decisions: 27 commits adapted wholly or selectively, five existing/different-architecture cases, 40 repository/toolchain changes not selected, and 193 follow-up entries (30 document migration, 31 mobile, 12 runtime architecture, 24 test/corpus adaptations, 96 other follow-ups). Deferred entries are subsystem/title triage, not a claim that every patch was fully reviewed or that all remaining differences are safe to ignore. Older backlog decisions remain in the previous audits.
+
+## Implemented
+
+| Area | Upstream commits | Clovercut behavior |
+| --- | --- | --- |
+| Playback | `d7e2bcbd`, `5892d013`, `a9f47d9f`, `d3b3b3c6` | Recover poisoned decoder locks; keep prior cached sound while a changed treatment decodes; advance on wall time without an audio device; release mouse selection focus so Space works. Retain continuous retime, audio-bus exclusion rules and diagnostics. |
+| Media | `aa97dce6`, `89b2ffcd`, `65cdbc18`, `0d4db308` | Cover art does not become video; remuxed audio uses the new container's tag; waveform failures name the cause; import picker accepts MTS/M2TS. |
+| Freeze frames | `91f0dc4e` | Shared host helper writes full displayed resolution as lossless PNG, retaining alpha and explicit colour range. Window maps the playhead through the existing speed curve. Existing stronger cache ownership rules retain freezes and other derived source media. No new API freeze method is introduced. |
+| Persistence | `bcfbeca3`, `0101c42c` | JSON floats reopen bit for bit; recents use the existing flushed atomic writer and a process-wide read/modify/write lock. Existing project model, path handling and unlimited recents retained. |
+| Waveforms | `312b9109` | Lane waveforms use no amplitude floor before volume scaling; unscaled library previews retain the silence hairline. Adapted to Clovercut's monolithic studio and f64 timeline model. |
+| Logging | `b3a831ae` | Bounded asynchronous stderr queue prevents an unread pipe from stopping ordinary log callers; console is drained with a deadline at shutdown. Existing file logging and execution architecture retained. |
+| Graphics | `da9785e2`, `e5dc38f9`, prerequisite `095f3853` | Readback waits for its own callback on a shared device; Windows uses DX12, WARP, then existing CPU recovery rather than OpenGL. Instance configuration is shared with the upscaler; local memory budgeting and validation retained. |
+| Windows window | `9e02c83d` | Frameless edges and corners initiate native resizing. |
+| Expression safety | `788d1322`, `46aba23f` | Reject excessive nesting/token counts; overflow continues as a float instead of panic/wrap; retain regression seeds and property tests. |
+
+## Creative catalogue
+
+**16 new effects**: CRT, Scan Lines, Displace, Glitch, VHS Tracking, Lens Flare, Split Screen, Mirror, Blur Frame, Zoom Pulse, Duotone, Flash, Strobe, Flicker, Beat Pulse and RGB Flash.
+
+**Six transitions**: Flash Transition, Luma Wipe, Doors, Blinds, Mosaic and Ripple. The Flash shelf is available in the existing library category bar.
+
+Sources: `22f99792`, `94c3e8ae`, `c6874c10`, `a788e9f7`, `6c082f14`, `eb9527bc`, `4d3b0a14`, `5f65b4a2`. Upstream's replacement Old Film, Kaleidoscope and Light Leak schemas are deliberately not imported: saved Clovercut projects use different parameter keys/defaults. Existing implementations and cards are retained.
+
+New cards are generated with the application's actual host painter at **480×270**, rather than accepting upstream's square assets or weakening the card contract. The reusable `concat-host` example `render_cards` renders selected package IDs.
+
+## Deferred integrations
+
+- `concat-doc` ticks/typed-ID/snapshot migration and its import/API changes require coordinated document conversion and saved-project round-trip tests. Current unknown-field preservation, typed tracks, captions, masks, undo and stable IDs remain.
+- Scheduler, isolated export/transcription processes and resumable export need coordinated lifecycle, cancellation and crash recovery qualification.
+- Bungee/concat-stretch does not replace the existing continuous Rubber Band audio path in this batch. Existing speed-curve playback and export regressions must remain green.
+- Native mobile rewrite, new inference/speech engines and model assets, beat detection, fullscreen preview and further timeline/settings controls remain follow-ups.
+- Upstream Rust 1.95/Slint 1.19.1 and GPU heap allocator changes are not transplanted into the pinned Clovercut renderer/toolchain.
+- Native AAC failover targets an encoder path Clovercut is not currently using; the FFmpeg AAC path stays intact.
+
+## Validation
+
+Validation results are recorded below after the selected source is built and exercised. Native tests source `.env.local` for the established FFmpeg/ORT/Sherpa environment; its contents are not committed. No release is published by this integration.

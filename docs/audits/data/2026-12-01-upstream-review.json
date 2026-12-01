@@ -1,0 +1,1867 @@
+{
+  "clovercut_base": "fd6f1743",
+  "previous_upstream": "a7cda105",
+  "upstream_tip": "437d635d",
+  "ancestry_before": {
+    "ahead": 506,
+    "behind": 688
+  },
+  "scope": "265 non-merge commits since prior audit. Inventory is triage, not an assertion of complete feature parity or full source review for deferred entries.",
+  "commits": [
+    {
+      "commit": "25433e145ff60ab4195e9711ad0d95f41e159ad2",
+      "date": "2026-11-18",
+      "subject": "ci: the Linux bundle's whisper folder is found again",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "5d696cfc36f5aad3643409c0cfde42cd10a16600",
+      "date": "2026-11-18",
+      "subject": "test(gpu): two devices in one process on the software adapter (#824)",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "4e0066431ff4f3288502eaf99d39f0cecc52d0cb",
+      "date": "2026-11-18",
+      "subject": "ci: ONNX Runtime comes from Microsoft's NuGet package, since its GitHub releases are gone",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "b033f98a96b3491ad499a50d4b70a8a35cc3d3d9",
+      "date": "2026-11-18",
+      "subject": "ci(android): the export run reaches Android 11, whose shell may not look into Android/data",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "9bcef93d9dc6534ca686cdddac58b1229cfb3bd4",
+      "date": "2026-11-18",
+      "subject": "fix(export): an export with no window's device shares the previews' device, and a lost one is let go everywhere before the next opens (#824)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "1921b95cff0e703e13e5248c8b1136df7b94b873",
+      "date": "2026-11-18",
+      "subject": "feat(keyframes): a clip's width and height can be keyed, as its scale is",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "3648c76ad915d5ed851944d75de0c6630c2f68c3",
+      "date": "2026-11-18",
+      "subject": "test(gpu): a small picture drawn up, and an export's YUV frames, on the software adapter (#824)",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "3505932a42533c3279cb20c4534f32b99a38d1bb",
+      "date": "2026-11-18",
+      "subject": "ci(windows): a failed smoke run shows its whole log, and a failed export runs once more with the graphics checks on (#824)",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "acc6367b2393c8078ffa5260fc3aa5fb79d9e487",
+      "date": "2026-11-18",
+      "subject": "feat(start): a computer with no graphics driver Concat can use is told so, with what fixes it",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "d860099d3daedecf4d62f4a65b3111701443bac8",
+      "date": "2026-11-18",
+      "subject": "fix(export): on a software adapter drawing takes turns, and an export the device keeps failing finishes on the CPU (#824)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6043c370b949f42f0d11c356ddc2f7ea8f24b7a6",
+      "date": "2026-11-18",
+      "subject": "ci(windows): an export that ended on the CPU still fails the smoke run, and the export runs again under each condition (#824)",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "d7e2bcbd2c2210edff5784d733708f0b43f501f3",
+      "date": "2026-11-18",
+      "subject": "fix(playback): the sound decoder's two last raw lock waits take a poisoned lock as the rest do",
+      "decision": "adapted",
+      "note": "Recover poisoned decoder locks."
+    },
+    {
+      "commit": "5b94f3d50a92d0b60644d16a2b19a17b7e17417b",
+      "date": "2026-11-18",
+      "subject": "fix(host): saves and the monitor's frames no longer wait behind long jobs",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "1af67dcab2ac7e14de926e915b0ee444feaa94ec",
+      "date": "2026-11-18",
+      "subject": "fix(prefs, voiceover): a settings file that will not read is never saved over, and a take recording as the project closes is kept",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "44621e7af532938e4c6439f29c7b89dad1542303",
+      "date": "2026-11-18",
+      "subject": "fix(window): a picture whose graphics memory ran out on Windows is left out of that frame, not a crash (#802)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "095f385367bd52494be2bf96720fd06eafab9403",
+      "date": "2026-11-18",
+      "subject": "fix(gpu): on Windows' software renderer the compositor's shaders are compiled unoptimised, which is what kept its device alive (#824)",
+      "decision": "adapted",
+      "note": "WARP shader optimisation choice, included as prerequisite of e5dc38f9."
+    },
+    {
+      "commit": "2cd6ed6de9c29866b35a62e18057ab880c1cb39c",
+      "date": "2026-11-19",
+      "subject": "fix(start): a launch counts as started once its window has drawn or been used, so an early freeze is not taken for a failed start (#809, #800)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "7a3af41a872b7c9cdd206031d74a29d121306e3f",
+      "date": "2026-11-19",
+      "subject": "fix(android): a mouse wheel or trackpad scrolls the window instead of closing the app (#800)",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "5b8551ab1bf03df7119c76c75c664c2a6c70e5e8",
+      "date": "2026-11-19",
+      "subject": "Version 0.2.12",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "788d1322c8e570abc5978d338863876458f8a809",
+      "date": "2026-11-19",
+      "subject": "fix(effects): an effect package's expression too deep or too long is refused instead of crashing the app",
+      "decision": "adapted",
+      "note": "Bound expression size and nesting."
+    },
+    {
+      "commit": "fc55ac3733a36adb80d980c21b32c5bc3748e7f6",
+      "date": "2026-11-19",
+      "subject": "ci(macos): making the disk image is tried again when the runner finds it busy",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "7e1b956e57bd70cdf35a1a808638b72e83a1f5d6",
+      "date": "2026-11-19",
+      "subject": "fix(android): the app leaves without running the system libraries' destructors, which crashed it after an export",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "0f2cb5a0188a3156f8b2d59327a6c78a1fe354bf",
+      "date": "2026-11-19",
+      "subject": "refactor(gpu): calls into a software adapter's device no longer take turns (#824)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "024d87237f730cad3872a9e300a7c160e681cdc8",
+      "date": "2026-11-19",
+      "subject": "ci(ios): the simulator smoke reads the app's own log, which the console pty can cut short",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "aa97dce6f471d717f580ecafbd1fea6e301b6894",
+      "date": "2026-11-19",
+      "subject": "fix(media): an audio file's cover art is not its picture, so it is never drawn in the frame (#730)",
+      "decision": "adapted",
+      "note": "Exclude attached cover art from video probing."
+    },
+    {
+      "commit": "955c9ffd931091e1c58ddae5b2968edeb7bac047",
+      "date": "2026-11-19",
+      "subject": "fix(locales): the Spanish lines still in English, translated",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "1bb3c3768e6399ed13ef06f423f31854d206a6ed",
+      "date": "2026-11-19",
+      "subject": "perf(export): on a software adapter the frames the CPU draws whole are drawn on the CPU, about five times faster (#824)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "9535fd61a712c1d8292f3eb8378f62e57d61b913",
+      "date": "2026-11-19",
+      "subject": "perf(decode): a preview decoder runs on one thread a core, eight at most, not eight on every machine",
+      "decision": "existing-or-different-architecture",
+      "note": "Clovercut pool differs from upstream threaded Reader architecture; do not copy this patch blindly."
+    },
+    {
+      "commit": "9a3736305738175b6e636c78dd614144535f1566",
+      "date": "2026-11-19",
+      "subject": "test(corpus): small projects built through the API export to exactly the source frames their media says they should",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "960f602eaa9091875a84ae94d50064dab0869a0a",
+      "date": "2026-11-19",
+      "subject": "ci(corpus): the corpus runs one case at a time in a step of its own on Linux and Windows, and its report is kept when it fails",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "2a2871ba017e16a5c1e239a97e0d50cc732c45cf",
+      "date": "2026-11-19",
+      "subject": "Update README.md",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "cf9e4eeea93ceee029c0f1e9159ff9417a629d7a",
+      "date": "2026-11-19",
+      "subject": "fix(gpu): a buffer the CPU writes is gated on the heap it lands in, and every device says its memory (#746, #802)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "1e6d4b16f37bcf1c7a47dd5d560fdfa49e2065e9",
+      "date": "2026-11-19",
+      "subject": "docs(readme): the highlights pitch what Concat does now - voice isolation, animations, masks, speed curves, Enhance and Stabilize, frame-exact cuts, measured speed, iOS",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "7ccaf62e5f5a1f0035a4daecdfe916851b38153c",
+      "date": "2026-11-19",
+      "subject": "docs(readme): the speed highlight says what is always true, not a figure against an old version",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "d43d1be2a6e8b8b2eb81fc26a3f31a70736acae3",
+      "date": "2026-11-19",
+      "subject": "docs(readme): the translated highlights match the English ones",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "e2263dd295006e66deaae0766c9237fc41200ffd",
+      "date": "2026-11-19",
+      "subject": "docs(readme): two Urdu words spelt as they are written",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "8a820c592d5d8c6c52e4e52851dbb93424181f53",
+      "date": "2026-11-19",
+      "subject": "fix(inspector): Basic / Enhance / Adjust tabs take a click while playing (#835)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "1eb8675db95c968e12e814225e91172dae17459d",
+      "date": "2026-11-19",
+      "subject": "fix(ui): a menu's label stops glowing when its popup is dismissed (#834)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0ae9f25c918f05c427d596c89942888054f863ed",
+      "date": "2026-11-19",
+      "subject": "feat(timeline): on a phone, effects and transitions land with nothing selected (#818)",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "312b91098c9df7429404d1bd4cf0aa53db0ac67e",
+      "date": "2026-11-19",
+      "subject": "fix(timeline): a quiet track's waveform keeps its shape when turned up (#831)",
+      "decision": "adapted",
+      "note": "Quiet waveforms retain shape when volume is raised, adapted to monolithic studio and f64 model."
+    },
+    {
+      "commit": "097d306fedf2d0489d9c99342a43f4ff0a016c42",
+      "date": "2026-11-19",
+      "subject": "ci: bump taiki-e/install-action from 2.90.2 to 2.90.4 (#808)",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "96984be86a3661cd749dfa0c3ecb17999fe1bf71",
+      "date": "2026-11-19",
+      "subject": "fix(export): a clip whose sound outlasts its picture holds its last frame instead of leaving a black one at the join (#790)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6831067b30bafee897151b7a5c32daf75264c4f5",
+      "date": "2026-11-19",
+      "subject": "fix(library): the three treatments are switches under Basic > Treatments, not cards on the Library's sound shelf",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "da0067a6a1ac174012dfd16af2ebefef0ec03b5a",
+      "date": "2026-11-19",
+      "subject": "feat(beats): a song's beats, downbeats and tempo, heard on the device by a 10 MB model carried in the app",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0890d73e91e019bf9982d7b45187407a822df319",
+      "date": "2026-11-19",
+      "subject": "feat(beats): a song's beats are heard in the background, marked along its clips and snapped to",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "b0cab7bbb9b9afd6576193faef8ba97e8bfc0c0d",
+      "date": "2026-11-19",
+      "subject": "fix(beats): a clip's beat marks are stretched along it, not squeezed into a square at its start",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "9b7a88ac396422fe632f27f1b691c91aa62d65d3",
+      "date": "2026-11-19",
+      "subject": "feat(beats): beat marks on a rail along the clip's floor, bars in the accent, thinned to what the zoom has room for",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "ea51308541ddbb97ace7b6c043552ca9416f3668",
+      "date": "2026-11-19",
+      "subject": "feat(beats): a Beats section under Audio > Sound, off until switched on, with the tempo, snapping, which beats to mark and Cut on beats",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "3b62a5c4999af4994010e8edcdad0ee9125b9d41",
+      "date": "2026-11-19",
+      "subject": "fix(beats): a file's beats are its own, a song's or a video's soundtrack, not one switch for every song in every project",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "5892d0130442eff7e0b60a883fdeb004315e83de",
+      "date": "2026-11-19",
+      "subject": "fix(playback): a treatment switched on, off or turned plays the sound it had until the new one is decoded, not silence",
+      "decision": "adapted",
+      "note": "Use prior cached treatment while replacement decodes; preserve retime/bus exclusions."
+    },
+    {
+      "commit": "dd8236bd379c0f62696e05cecc25fa83b51cbfa1",
+      "date": "2026-11-19",
+      "subject": "fix(android): a failed or superseded pick reports itself instead of crashing (#793)",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "995b205492f2da908cc8aa8c83812008b10ae22f",
+      "date": "2026-11-19",
+      "subject": "build: the window's crate is compiled in sixteen units, not one, so its 970,000 generated lines use every core",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "f2c001de6945a90ff83cc7462e6e0b0195755cbe",
+      "date": "2026-11-19",
+      "subject": "test(corpus): clips at 2x, half and 1.5x speed export exactly the source frames their speed samples",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "89b2ffcd48c4565a765ce755e0278a12153473cc",
+      "date": "2026-11-19",
+      "subject": "fix(media): a sound muxed into another container takes that container's tag, so a WAV's PCM goes into a MOV",
+      "decision": "adapted",
+      "note": "Reset audio codec tag when remuxing."
+    },
+    {
+      "commit": "a5601a75006d644bd7dbc43c6d507a3d09367b7e",
+      "date": "2026-11-19",
+      "subject": "test(corpus): the export's sound is held to where every source second landed, within a millisecond",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "f50f3b7cd9d5a410a535ef668c305cbd099621fa",
+      "date": "2026-11-19",
+      "subject": "feat(audio): concat-stretch, a pitch-keeping stretcher that lays every grain at the source position the clip's time map gives",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "24237c3f4f0970dc847c69146f6d579bba2a3535",
+      "date": "2026-11-19",
+      "subject": "fix(audio): a clip at another speed with its pitch kept plays every sound where its picture is, in the preview and the export",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6a9634a4e557523070b23b6c167db63d84180c42",
+      "date": "2026-11-19",
+      "subject": "ci: a download from Maven Central that fails is tried again from Google's mirror of it, the digest deciding as before",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "9c8d702a64e5d78e6241a97f0d7f17eed6513c32",
+      "date": "2026-11-19",
+      "subject": "docs(notices): Bungee, Eigen and PFFFT, compiled into the app for speed changes, with where their source is",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "6e9f714a18190f480f20bfebd50e5d3f379b748f",
+      "date": "2026-11-20",
+      "subject": "feat(start): the launch screen as a sidebar beside a panel of projects, with the links one line each at the sidebar's foot",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6dc6166806c7fabfa1d26dac9039f7f625107927",
+      "date": "2026-11-20",
+      "subject": "fix(audio): on Windows an export's sound starts whole, not faded in over its first frame",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "4bb2b92bd3e0f454acf9b3858738e30549e8a857",
+      "date": "2026-11-20",
+      "subject": "ci: the engine's media tests also run on Windows 11's image, whose AAC encoder is not Windows 10's",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "95676953c13dce3d74e3c45443404975abcf78e3",
+      "date": "2026-11-20",
+      "subject": "test(corpus): six more cases, and the monitor held to the export at every frame of every case",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "5339bd57b5529887dec22fa407e6393f749923d3",
+      "date": "2026-11-20",
+      "subject": "test(corpus): fades, volume, a media file that goes missing and comes back, and a file from a newer build",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "77535bfab066d3001b98537707606c1515e3321a",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a picture in a corner, read at half its size over the picture under it",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "465a4ca8be4a4ab97d222fd4eb884800e063ce93",
+      "date": "2026-11-20",
+      "subject": "test(corpus): golden images judged by FLIP and block colour difference, blessed only by name, never in CI",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "e82e5f6dcad1a9d05284c74fb5d9f66bbfc03dad",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a case can hold frames of the monitor to stored pictures, and the Mono effect is the first",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "e2e3fc05b148808e9a15f24678d383de6f64f544",
+      "date": "2026-11-20",
+      "subject": "fix(audio): a flushed encoder is waited on for its end of stream, and the measure of Windows' encoder says what it got",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "deb597f0c757f165135c7fcbd577cdf903bbb5d7",
+      "date": "2026-11-20",
+      "subject": "fix(audio): on Windows the mix is handed to the encoder a frame at a time, not a sample at a time",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "e9bf2b1add24155ef9b2c13a37f121d545d127ef",
+      "date": "2026-11-20",
+      "subject": "feat(sched): concat-sched, lanes sized to the machine with typed cancel, owners and resource tokens",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "cd1423edb3502fe1ac41c942c34360c88210713f",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a speed curve, an export at another size and rate, muted clips and tracks, and the corpus on macOS in CI",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "8fc0e1aaf898619c080beb205e29d348c3e50b7a",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a dissolve across a cut, held to its share of each frame in light",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "c1376be2daa6b936415981f3b3ff107f40294016",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a title and a feathered mask, each held to stored pictures",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "098678d077961202af1d61b1b204f101208b515a",
+      "date": "2026-11-20",
+      "subject": "test(project): thousands of damaged project files never crash the reader, and what it opens saves to a fixed point",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "3bc83dcc74c68c7bd71d3a81ff8965a40cf1aed4",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a failed case says what the engine warned of, and CI's macOS check is given time for a cold cache",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "da9785e20056a90d21b5cc4629360ba107a589a5",
+      "date": "2026-11-20",
+      "subject": "fix(render): a frame handed back a moment late no longer costs the preview its graphics device",
+      "decision": "adapted",
+      "note": "Wait for the actual readback callback on shared compositor devices."
+    },
+    {
+      "commit": "41fb238fb25f2f0eb0543f1a0993871eac5afdd9",
+      "date": "2026-11-20",
+      "subject": "test(corpus): opacity set and keyed, a hidden track, detached sound, a 60 fps timeline and a split of a sped-up clip",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "17f6a7f9e7ad2305eacff532040af1e954dbc9fc",
+      "date": "2026-11-20",
+      "subject": "fix(export): Cancel reaches the sound's mix, so a long timeline's export lets go at once",
+      "decision": "existing-or-different-architecture",
+      "note": "Existing cancellable export audio mixer is preserved; no mixer rewrite imported."
+    },
+    {
+      "commit": "05d5fc26bee95a39174ca00bfeb0c562db2b0cc6",
+      "date": "2026-11-20",
+      "subject": "feat(api): an export asked of the API takes its turn on the process's scheduler, the first job to",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "a9f47d9f4dcb9dde903e4acb5e99ca54df777fd6",
+      "date": "2026-11-20",
+      "subject": "fix(playback): Play plays on a machine with no sound device, on the wall's time",
+      "decision": "adapted",
+      "note": "Wall-clock playback with no audio device; retain audio diagnostics."
+    },
+    {
+      "commit": "290f5edfea78fdd662de6d3c2d4cf59a931defda",
+      "date": "2026-11-20",
+      "subject": "feat(export): the system's encoders are asked whether they open by a helper process, so a driver that crashes there cannot close the editor",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "21ef14dc448cdd0fac147c2a60c9bcf60a12c358",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a clip narrower than the frame, a ripple trim, a move, clips added in sequence, a speed change with ripple, and a merge",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "9eb523aa69d156e234864308a71b99f94813897b",
+      "date": "2026-11-20",
+      "subject": "test(corpus): exposure by the stop, and a turned clip, a vignette and a shape held to stored pictures",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "b07e30080675f3b764dee4265ff18ba29a5b3895",
+      "date": "2026-11-20",
+      "subject": "refactor(host): the window's frames, short jobs and long jobs take their turns on the process's scheduler",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "ddcb024b71d913cc793e32be6150abd76b2269f2",
+      "date": "2026-11-20",
+      "subject": "docs(signing): the launch check covers the desktop bundles and an emulator's build, not the arm64 APK itself (#851)",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "4adf1d0d8a85f2a903645419576639d0c45e1d28",
+      "date": "2026-11-20",
+      "subject": "feat(host): closing a project lets go of its jobs still waiting, and the window's export has the foreground lane",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "53c4eb9a2c05cff835f79157b10debb122e973f9",
+      "date": "2026-11-20",
+      "subject": "test(corpus): every case undoes all it did and redoes it, one step an edit",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "fab0d64f62df3f99a3039c3c65dc10528936d642",
+      "date": "2026-11-20",
+      "subject": "test(corpus): timelines, a batch, a removed track, a file removed from the bin, sound attached again and keys cleared",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "054c9e95eb8e2d8a16f324af873a5918b6197dac",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a timeline's frame changed, a timeline chosen and one removed, a file relinked and one key cleared",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "bcfbeca3d371afa50f8c9208a9bec1788ec33e67",
+      "date": "2026-11-20",
+      "subject": "fix(project): every number a save writes is read back as the same number",
+      "decision": "adapted",
+      "note": "Exact JSON float parsing, independent regression for existing project model."
+    },
+    {
+      "commit": "c4556ecda05d315a423f6f164c8deadfdd18df54",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a keyed effect, an effect layer and a styled part of a title",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "b0154fd5169bb9c8bc7418a9d5409e5243bf9d9a",
+      "date": "2026-11-20",
+      "subject": "test(corpus): a dimmed picture read from the export's file is held to what an eight-bit codec keeps",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "cc182bc0fca578956491223ebd471d86381fc6b2",
+      "date": "2026-11-20",
+      "subject": "refactor(core): a job that can be told to stop says whether it was cancelled or failed as a type",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0a22da7011a309985421b917d67e6c277b17a26d",
+      "date": "2026-11-20",
+      "subject": "fix(window): a failure that mentions the word cancelled is shown, not taken for a cancel",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "57ea6693911fb4370834c36ea2ba159a86d02eff",
+      "date": "2026-11-20",
+      "subject": "fix(settings): stopping a model's download says nothing, as stopping anything else does",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "178eb64c22ae3a092ce735be44de86a246226e06",
+      "date": "2026-11-20",
+      "subject": "feat(doc): concat-doc, ticks, typed ids and a document of shared snapshots with transactions and undo",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "2a36151b332552f82593c5cda369a8a85071bbac",
+      "date": "2026-11-22",
+      "subject": "test(sched): a lent job's return may be said before the export's end, and its own end with it",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "393b8f58dd833a8ad50d5086f488062c063cb90a",
+      "date": "2026-11-22",
+      "subject": "fix(locales): the light theme reads \"pale\" in Chinese, as dark reads \"deep\", not \"light\" as in a lamp (#853)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "7e16f13b45a6f465b5a9fe181a1d141f95faeb52",
+      "date": "2026-11-22",
+      "subject": "fix(export): an average-bitrate AV1 export opens SVT-AV1 rather than falling back to the slow encoder (#865)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "f0df6b4b7cb983409c829fbd60498152851d7e09",
+      "date": "2026-11-22",
+      "subject": "perf(speech): the studio voice reads about seven times faster, its matrix products worked in int8 on the CPU everywhere",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "d5cf0f5de1c2a9dc6279bc405cfd133e249561a5",
+      "date": "2026-11-22",
+      "subject": "fix(export): the destination is the open project's folder, or the Browse pick remembered for it (#750)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "1ababbb7a5937d946f1975c815e952b1237951bf",
+      "date": "2026-11-22",
+      "subject": "fix(timeline): the visibility eye is dimmed on a lane holding only sound, and keeps its place (#833)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "3fac74b568b93c05e6b06623ac092ecf7f3b7b86",
+      "date": "2026-11-22",
+      "subject": "fix(timeline): a press that wobbles inside a few pixels selects the clip instead of moving or trimming it (#816)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "d032935d94e6c9886eb1dc89846914f18a90cb38",
+      "date": "2026-11-22",
+      "subject": "fix(ui): Ctrl+C, Ctrl+V and Ctrl+A edit the text of the field being typed in (#799)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "675dbfe41b76cad94e4984a2266983bea86db911",
+      "date": "2026-11-22",
+      "subject": "fix(media): Shift+click selects a range in the bin's order, Ctrl+click toggles one, Ctrl+A takes every card (#696)",
+      "decision": "existing-or-different-architecture",
+      "note": "Existing Clovercut visible-order range selection and focused Select All, previously audited 2026-11-08."
+    },
+    {
+      "commit": "8a66dcd37d735f5f52afb9e81b901702efc8e068",
+      "date": "2026-11-22",
+      "subject": "feat(locales): Hungarian (#671)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "5f069ab52e8ec3e7694a8c4a8cb38270fa3be928",
+      "date": "2026-11-22",
+      "subject": "fix: the bin's marquee and selection lint-clean, Hungarian level with English, and a remembered export folder that has gone falls back to the project's",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "c4fd350bdb0290856f7d95f3746bcdba3a9e5ae1",
+      "date": "2026-11-23",
+      "subject": "fix(gpu): video decoders on the graphics card are held to what the card has room for, and a card that runs out makes the caches hold less (#873)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "857b669a3ef8c6920dcbc5f4af831a69153782f2",
+      "date": "2026-11-23",
+      "subject": "fix(captions): transcription on macOS 12 and 13.0-13.2 calls Accelerate's matrix product every macOS has, instead of jumping to address 0 (#862)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "46aba23f917471de7c47a4b65c37c4dd477ac68d",
+      "date": "2026-11-23",
+      "subject": "fix(effects): an effect's expression that overflows the integers carries on as a float, and random expressions over extreme values check it never panics",
+      "decision": "adapted",
+      "note": "Checked integer arithmetic and expression property tests."
+    },
+    {
+      "commit": "f3c5f950db7b22103029d739394eb6dfdd862942",
+      "date": "2026-11-23",
+      "subject": "feat(doc): the model's tables, its derived index and the rules checked at commit",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "da2239078c97c43a25f6e0f9abbcc6df9c1fc9d7",
+      "date": "2026-11-23",
+      "subject": "test(doc): every rule of the model refused at commit, and the checks and index against slower ways",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "c8bdeb9868b0114e82678e6e26a00e35e1b75df8",
+      "date": "2026-11-23",
+      "subject": "test(doc): a random lane insert where two lanes of a draft share a place does nothing",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "e461302bb9821aef40c73734e10b4d8ec0dc8aa5",
+      "date": "2026-11-23",
+      "subject": "fix(effects): Halation's cost is held at any size - a quarter-size light pass, one round Gaussian, at most 256 fetches a pixel (#673)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "2d7d8d380193b10f94bd5b9d511d6b16a294a720",
+      "date": "2026-11-23",
+      "subject": "fix(gpu): only the device says it is lost - a failed frame on a device that is still there is drawn again on it (#868)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "c2fef28042441353522262464d33a89630a9147b",
+      "date": "2026-11-23",
+      "subject": "test(gpu): every built-in effect draws a 4K frame within twenty inverts on the adapter there is, its knobs at their ends and default",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "ce3a609e15b31af7c4d52aac5b666ad40bdfc391",
+      "date": "2026-11-23",
+      "subject": "feat(export): every desktop export runs in a worker process, so a driver, decoder or encoder that crashes costs the export one try and never the editor (#868, #824)",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "54436a9b6620224f8fc3ac1b05e70e9debae914c",
+      "date": "2026-11-23",
+      "subject": "chore(scripts): gpu-check.sh runs what CI's WARP cannot - the compositor, every effect's 4K budget, the worker runtime and two real exports, on this machine's GPU",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "0175d851c41cbfc3619eda984407daf22c915775",
+      "date": "2026-11-23",
+      "subject": "ci(mobile): the native Android app and its engine are built on every push, and the APK, library and bindings kept",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "487e9edc38d139ce33bbf8b7e5195d69842f9952",
+      "date": "2026-11-23",
+      "subject": "fix(worker): a worker's log reaches the editor's log, each line at the level it was written",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "675c670cba9465443e1f2f9b3a0a008d7970a8b8",
+      "date": "2026-11-23",
+      "subject": "feat(mobile): the native phone app edits through the editor's whole API, one JSON call and an events callback",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "3cfc626f7b90c72dab808e8473460a78dda33744",
+      "date": "2026-11-23",
+      "subject": "feat(mobile): the phone app's preview draws and plays the project its API has open, never opening it twice",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "b4734a2b2153a53555e9b4d49dabc50def1e4c18",
+      "date": "2026-11-23",
+      "subject": "fix(ci): the AV1 test lets go of its file before removing it, as Windows requires, and the budget test's knob picker is a named type",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "fcf9f1af59cf90fa52a18a27060e8b312501bfac",
+      "date": "2026-11-23",
+      "subject": "feat(api): captions, speech models and reading aloud are API methods, so the phone app and an agent get them as the window does (#599, #707)",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "cd5f87ac7ceea4f3583e23a01de9c1a33abcf7d2",
+      "date": "2026-11-23",
+      "subject": "feat(android): the native app's screens - projects, editor, timeline, import, titles and export - over one engine bridge",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "39266740f8d6bad0312d2b354299bf1b6fd8265a",
+      "date": "2026-11-23",
+      "subject": "feat(project): duplicating clips is a command of the edit model, so every caller copies a whole clip in one undo step",
+      "decision": "existing-or-different-architecture",
+      "note": "Existing atomic duplicate_selected preserves captions, audio links and group-relative timing; upstream new command not imported."
+    },
+    {
+      "commit": "ee086725685e08d769e5fbb19fd5496d1c92b4ba",
+      "date": "2026-11-23",
+      "subject": "feat(android): Duplicate copies the whole clip in one undo step, through the edit model's duplicateClips",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "04db81d8ffb69a1a0ec6adb905f2481ca384c578",
+      "date": "2026-11-23",
+      "subject": "fix(api): captions.place puts \"top\" at the top - the offsets run down from the middle, bottom first",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "29de6fb9ec657afbe4ef906e90291dd5605e7362",
+      "date": "2026-11-23",
+      "subject": "fix(window): the log names DuplicateClips, which the window crate's exhaustive command table did not cover, and the Captions sheet uses concat-host's caption maths",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "c2db15fa9ddb5f89bac14b39e0ae061f9ab94b6c",
+      "date": "2026-11-23",
+      "subject": "feat(android): move, trim, snap and fling on the timeline; captions, text to speech, voiceover, effects, filters, transitions and settings",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "72640dcd256a505788aac1fa7ef5249610f465cb",
+      "date": "2026-11-23",
+      "subject": "fix(android): the timeline's labels are measured and drawn only where they fit, which closed the app as a new project opened",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "7587b41d51c654f4edd2f1ec581fb9d49f6dc1b9",
+      "date": "2026-11-23",
+      "subject": "feat(api): media.filmstrip and media.peaks, the pictures and sound outline a timeline draws its clips with",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "64497f2242135b9085b0c496ef4191ef4537f1f3",
+      "date": "2026-11-23",
+      "subject": "feat(captions): a transcription runs in a worker process on a desktop, so whisper failing costs the captions one run and never the editor (#673, #736, #715)",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "8f0359c2eeb13235638cb65955792f7d80797359",
+      "date": "2026-11-23",
+      "subject": "feat(android): the editor in Concat's own look - lime, Lucide, filmstrips, waveforms, editing on the preview, a home of project cards",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "db60711c34e5f3069f991ec9844f650408d02760",
+      "date": "2026-11-23",
+      "subject": "fix(server): the transport tests expect the API's captions, models and speech capabilities",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "3f361d926194fdff2b1bfd7a955ea8c166531c86",
+      "date": "2026-11-23",
+      "subject": "feat(api): clips.freeze, clips.replace and clips.reverse, so the phone and an agent freeze, swap and reverse a clip as the window does",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "89e07b10c03e2c516772c80e438eacaf9f670a3e",
+      "date": "2026-11-23",
+      "subject": "feat(android): freeze, reverse, replace, crop, mask and animation on a clip",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "0d0d738213a10ff81d1db3ebfdf70743740fa3c2",
+      "date": "2026-11-23",
+      "subject": "fix(ui): dropdowns fit their notes, paragraphs are readable, a panel moves by its header, and a style's sample needs no card",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "96ee755218a7e39839f3736efdf90a3c5a137134",
+      "date": "2026-11-23",
+      "subject": "perf(preview): a scrub shows the frame under the playhead at once - every video gets a proxy with every frame a keyframe, and a scrub reads it",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0f44b8029f19fff7060f1be8ea16d89eee92dc6e",
+      "date": "2026-11-23",
+      "subject": "fix(preview): scrub copies are on by default on a desktop, and a stall of the window's thread is said in the log by what caused it",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "3b5d66731e54cb2129d0234b0957c3dbd7545269",
+      "date": "2026-11-24",
+      "subject": "feat(api): a move onto a new lane in one undo step, the Stickers cards, painted bounds, and a project's cover",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "3444c54ce18de84f7849189d528696ede17f7b3a",
+      "date": "2026-11-24",
+      "subject": "feat(android): stickers, a cover, a transform box on the painted words, and a new lane in one undo",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "1965dce48f37b6536943bdff17b9eff264d902ab",
+      "date": "2026-11-24",
+      "subject": "perf(titles): a caption is painted once at the timeline's size and held as its words, whatever the preview's quality",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "4a4b309d99dfd5806b811658e5ccec04b46f7400",
+      "date": "2026-11-24",
+      "subject": "feat(captions): captions live on a caption lane with one look, placed and restyled as one edit each",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "8f8fd1a04b32b967a0852ed5eb4cdb4538a49a76",
+      "date": "2026-11-24",
+      "subject": "feat(android): a caption's look is its lane's - restyling one restyles every caption",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "281dabf2484dbe6a9654f1a103f21c5cc923a063",
+      "date": "2026-11-24",
+      "subject": "feat(captions): on the desktop, restyling a caption restyles its whole caption lane",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "2c2f2e093449178e6a462dce31c40cca0e43d48f",
+      "date": "2026-11-24",
+      "subject": "fix(titles): a caption's inked span reads its last pixel from the row's end, which clippy asks for and CI needs",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "b89dd8a20d490424bf612748e61d08b77cade4d8",
+      "date": "2026-11-24",
+      "subject": "fix(api): a project's early frame is clamped in one call, which clippy asks for and CI needs",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "e10433debe0bcc89f33da809a95ab4b1a75c48f9",
+      "date": "2026-11-24",
+      "subject": "feat(android): the Compose app is the Android app - it installs over the Slint one as an update, and every export runs",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "a37bb1f8077627262fdf04428afbcccee099a44a",
+      "date": "2026-11-24",
+      "subject": "feat(export): an export that stops is taken up at the part it stopped in, not from its first frame (#846, #764)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "4df20e62b0334e6232db8b370718ce3b6bc16641",
+      "date": "2026-11-24",
+      "subject": "fix(android): a preview whose graphics device is lost moves to the next way of drawing and says so, where it stayed dark",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "20da7bd0c952a95893255023c88c6db3cc2a1784",
+      "date": "2026-11-24",
+      "subject": "fix(android): the app's first log line is the one the emulators' launch check waits for, \"Concat <version> starting\"",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "15b52ee4d2b73ec27b6d1e79f04060a10c0adf51",
+      "date": "2026-11-24",
+      "subject": "feat(android): the app writes its log to a file again and Settings shares it, so a report can carry one",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "4d91268deb8a393f34de54f2ee11b34156ef01dc",
+      "date": "2026-11-24",
+      "subject": "fix(export): an AAC encoder that will not open hands the mix to the next (#876)",
+      "decision": "existing-or-different-architecture",
+      "note": "Platform AAC fallback does not apply to current FFmpeg AAC path; no backend switch."
+    },
+    {
+      "commit": "e5dc38f905f07e7163ecd072b7c2a3c21ef6b213",
+      "date": "2026-11-24",
+      "subject": "fix(gpu): on Windows a preview whose DX12 adapters fail goes to the CPU, never to OpenGL (#875)",
+      "decision": "adapted",
+      "note": "Windows DX12/WARP/CPU ladder and shared instance factory, preserving local budget/upscaler checks."
+    },
+    {
+      "commit": "b8ebef8d1059d46831a1c5639d7e95acc3982f23",
+      "date": "2026-11-24",
+      "subject": "fix(gpu): an error no scope caught on the window's device fails the frame drawn under it",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "9e02c83d30a04844053a8cc6872dbadac91f2fa6",
+      "date": "2026-11-24",
+      "subject": "fix(window): the window resizes from its edges and corners on Windows (#878)",
+      "decision": "adapted",
+      "note": "Frameless Windows edge resizing."
+    },
+    {
+      "commit": "85d39d3cd701b1be3aebd336d84b0dafd8ae7751",
+      "date": "2026-11-24",
+      "subject": "feat(speech): Text to speech is a pane of the dock, like Keyframes, where it was a card over the editor",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "52b7a00e0688c7f61e03e88684d0465d6153f223",
+      "date": "2026-11-24",
+      "subject": "fix(android): an error no scope caught on the preview's device fails the frame drawn under it",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "62773b4f4a253d704205efab1c76694b6d72f25a",
+      "date": "2026-11-24",
+      "subject": "feat(android): read aloud offers the phone's own voice",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "1e803512c9e957c86c62423ad5770e428670e0a5",
+      "date": "2026-11-24",
+      "subject": "fix(android): model rows, clip chips and effect strength no longer glue facts with dots",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "361101754bffca73ded367a9586571e45c809292",
+      "date": "2026-11-24",
+      "subject": "fix(android): the screen stays on while an export, a transcription or a download runs (#695)",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "e0793e6ab93296d4990d5acff6ffdc97b33b87ec",
+      "date": "2026-11-24",
+      "subject": "fix(cli): concat-cli writes the engine's log to standard error",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "177cf994bb21f3ea6616eb3dbf2a1043b380add8",
+      "date": "2026-11-24",
+      "subject": "refactor(window): the window crate no longer carries the Android app",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "8d985723ef0589960688e0652d9b8223deee7a3f",
+      "date": "2026-11-24",
+      "subject": "perf(android): an export's sound mixes about three times faster on a phone",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "0539ae5601d899df85f79f58e469adb157ac4492",
+      "date": "2026-11-24",
+      "subject": "fix(export): an export taken up from its parts reports the frames it drew, not every frame",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "34c9361255de89028070cdb778c5e4d1ab05f9f7",
+      "date": "2026-11-24",
+      "subject": "perf(export): the sound is mixed while the picture is drawn, not after it",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "a8b8e2433daed0af4cf70656b2ea3c2a245ed142",
+      "date": "2026-11-24",
+      "subject": "fix(export): imported effects and looks are drawn in an export, as in the preview",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "f307a9ed3b8e3926f53a6363ba82e813acaa07d3",
+      "date": "2026-11-24",
+      "subject": "feat(doc): a document's file is saved so that no moment of the save loses it",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "92ead5ba1f81fa0f35cd108bb1fd98f3b80ef108",
+      "date": "2026-11-24",
+      "subject": "chore: build folders named target-* beside src/target are ignored too",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "9777a215366868a240021479376b1d4412c6ae8d",
+      "date": "2026-11-24",
+      "subject": "fix(export): a transition's sides hold their clips at the cut, moves, masks and effects included",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0323fa99a66726e66a1ba750ba71e1856858ff1e",
+      "date": "2026-11-24",
+      "subject": "feat(doc): a lane can be a caption lane with one look its captions are placed and restyled in",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "13eea08a5ad2735deb211a1a37196a86ee9be323",
+      "date": "2026-11-24",
+      "subject": "feat(doc): a document has a cover, a frame of the edit or a picture, set as one undo step",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "5567d87fb512417e14e8ada380724c3b3a8a947c",
+      "date": "2026-11-24",
+      "subject": "feat(doc): a copy of an item takes new ids for its effects, masks and markers",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "f580adc89dc66c77e57c93de6a1fd39b77bc8a38",
+      "date": "2026-11-24",
+      "subject": "test(doc): a move onto a new lane, on top or under every other, is one commit",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "3cc40292b982f731809c1e7cd8bf3468c9afb754",
+      "date": "2026-11-24",
+      "subject": "fix(cutout): a Remove background or Stabilize that failed is not started again on every edit",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "4573d75449679290d46e06a5802ce1785a83a1d2",
+      "date": "2026-11-25",
+      "subject": "test(corpus): a cancel in the mix is held to its word where the mix outlasts the picture",
+      "decision": "deferred-test-adaptation",
+      "note": "Upstream regression/corpus infrastructure needs adaptation to current model and fixtures; not claimed as executed."
+    },
+    {
+      "commit": "0a9447ac432e487abe1ebd7dd6f14040008bb619",
+      "date": "2026-11-25",
+      "subject": "ci: a lint that fails no longer hides the tests, and a push no longer cancels the phone build",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "7b553ca5bf8227e563d6b1c04fa7cffd97d6cd2f",
+      "date": "2026-11-25",
+      "subject": "fix(export): an export whose process crashes says so, and is tried again only after a crash in the driver (#762)",
+      "decision": "deferred-runtime-architecture",
+      "note": "Requires coordinated scheduler/worker adoption and cancellation, failure and shutdown qualification."
+    },
+    {
+      "commit": "390cfc87778b2d0750cc24336d7babcb7a3d6541",
+      "date": "2026-11-25",
+      "subject": "fix(settings): the server's address, port and token take effect on Apply, not on every key",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "66d84048b5193e468d680dc58839def18589e7fe",
+      "date": "2026-11-25",
+      "subject": "feat(doc): a cover's picture is a still of the bin, and a still re-probed as a video stops being a background",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "3b5f3b516c72e6bba57baca48de278ce446cd513",
+      "date": "2026-11-25",
+      "subject": "feat(doc): a copy of an item leaves behind what it cannot make new ids for or work out again",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "4405d7271221592281ee9bcc745e87c34fe11dbb",
+      "date": "2026-11-25",
+      "subject": "feat(doc): a document is written to its file and read back as it was",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "bc4282ac5394621dabc6fd819e08281f3e4414f0",
+      "date": "2026-11-25",
+      "subject": "feat(doc): a project is saved from a snapshot and opened through the safe save",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "71be20dcd58689c6d4d538b9f9670bca3a304848",
+      "date": "2026-11-25",
+      "subject": "fix(doc): an id named only by what was set aside on opening is never made again",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "3b2b2102d60447301bd4a51a46dc9b1ef551d10a",
+      "date": "2026-11-25",
+      "subject": "test(doc): the file reader keeps a number past a double's range, which the other reader refuses",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "2a178421cfaa149793899ba1fac34669be6da5ae",
+      "date": "2026-11-25",
+      "subject": "ci: the phone build keeps Gradle's downloads between runs, so Maven's rate limit no longer fails it",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "7d5b5d036266d65d98479d33818fad0828819a21",
+      "date": "2026-11-25",
+      "subject": "style(doc): the file tests are formatted, and the number case the parser check found is kept as a seed",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "ded8d381d9c47098b9db1f9addc367f406d2ccbb",
+      "date": "2026-11-25",
+      "subject": "feat(doc): every edit of the window is a command made as one transaction",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "640849371a36a33d53ea0683910b9da660a636eb",
+      "date": "2026-11-25",
+      "subject": "feat(doc): removing the file that is the cover takes the cover off",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "6c082f14361261f0f5ebbda91788629f6dc135cb",
+      "date": "2026-11-25",
+      "subject": "feat(effects): Flash, Strobe, Flicker, Beat Pulse and RGB Flash, on a new Flash shelf",
+      "decision": "adapted",
+      "note": "Five flash effects and shelf."
+    },
+    {
+      "commit": "eb9527bcb0d0f763a82742bc32803d6569353a6e",
+      "date": "2026-11-25",
+      "subject": "feat(effects): six new transitions - Flash, Luma Wipe, Doors, Blinds, Mosaic and Ripple",
+      "decision": "adapted",
+      "note": "Six transitions."
+    },
+    {
+      "commit": "a788e9f7627813ef77931f55db796d9ef06b33c2",
+      "date": "2026-11-25",
+      "subject": "feat(effects): Glitch, VHS Tracking, Old Film, Lens Flare, Split Screen, Mirror, Kaleidoscope, Blur Frame, Light Leak, Zoom Pulse and Duotone",
+      "decision": "adapted",
+      "note": "Eight new effects; retain existing Old Film, Kaleidoscope and Light Leak parameter schemas."
+    },
+    {
+      "commit": "c0a87a239677deded9bdc2147c3b15c4c8751d0e",
+      "date": "2026-11-25",
+      "subject": "feat(cli): preview takes --set key=value, to see each of a package's choices",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "a8cf4db6f4d0e4c537c1f11ed2dd31709a335859",
+      "date": "2026-11-25",
+      "subject": "feat(host): the editing session holds the new document",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "d8dd5378a618e6ad306499189ee1ba026be5c618",
+      "date": "2026-11-25",
+      "subject": "feat(host): the session, export, titles and helpers run on the new document",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "9c82df3f3b3454cdd554cb7dc478ab4397300cc5",
+      "date": "2026-11-25",
+      "subject": "test(host): the export, consolidation, resume and stabilize tests run on the new document",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "4a9cab5670f0c121c53d1f234b127a1206dd9119",
+      "date": "2026-11-25",
+      "subject": "wip(window): the window reads the new document, compile rounds still to do",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "f2b519016957d2313ec5d07705eb733d7f5edbf4",
+      "date": "2026-11-26",
+      "subject": "docs: comments describe the behaviour itself",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "d6663470af3278d73db9e89f66b4c65861f090f8",
+      "date": "2026-11-26",
+      "subject": "wip(api): the server answers from the new document, compile errors still to clear",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "d88cce4d6210546f9443ca5bda8448a7224d44c0",
+      "date": "2026-11-26",
+      "subject": "wip(import): projects of other editors are read into the new document, not yet compiled with the rest",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "4d3b0a14e59452c62b1ad3876593cfb92da1671d",
+      "date": "2026-11-26",
+      "subject": "fix(effects): the new flashes, transitions and effects ship their shelf cards",
+      "decision": "adapted",
+      "note": "Cards for new packages; preserve three existing cards, regenerate at Clovercut dimensions."
+    },
+    {
+      "commit": "190146bfd82fb521f95bc6c3f4541d4aecf88db6",
+      "date": "2026-11-26",
+      "subject": "wip(window): the window's own helpers, logs and tests read the new document",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "a75f8b9cf28c171d6ceb5239a8ecba3071d239b2",
+      "date": "2026-11-26",
+      "subject": "feat(android): the phone's engine edits the new document",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "65d536e18d76983bd37d253706e5525a963b2979",
+      "date": "2026-11-27",
+      "subject": "wip(doc): a drawn speed curve keeps its points, with the paste and batch-id work in progress",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "4258d4f8150c1ed7b9bcc9f050b0864b45c05165",
+      "date": "2026-11-27",
+      "subject": "wip(window): more of the window, the server's tests and the corpus read the new document",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "90b9f9855a0734f7ef546b77c610766be4d64702",
+      "date": "2026-11-27",
+      "subject": "wip(window): the speed pane's points are the document's own type",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "a7e1540b176daf0076c7f25852e6633e6d7b63da",
+      "date": "2026-11-27",
+      "subject": "test(corpus): the cases read the new document's file, and merge names the clip it leaves",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "ba9f97e3d6ed06ce861cdfdc16f684e657036138",
+      "date": "2026-11-27",
+      "subject": "fix(mcp): an agent's summary of the timeline reads the new document",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "0cfcaa6bc00412d4223efa8cccd15d94d5f3b67c",
+      "date": "2026-11-27",
+      "subject": "refactor: the old project crate is gone; every crate reads the one document",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "744e37c046edf5336aff0fbe2d8dbc3d22030597",
+      "date": "2026-11-27",
+      "subject": "refactor(window): the speed pane draws the curve the document keeps",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "9785b5d0ad757f91f9864f2c190d80c33a37b6bd",
+      "date": "2026-11-27",
+      "subject": "feat(project): a project of an earlier Concat opens, its file kept beside it",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "5d71eb986087a726bb94ab03dbf53764bef9f1c0",
+      "date": "2026-11-27",
+      "subject": "feat(project): the window says a project came from an earlier Concat, and a wolfcut.json edit opens too",
+      "decision": "deferred-document-migration",
+      "note": "Requires coordinated concat-doc migration, import compatibility and project round-trip qualification."
+    },
+    {
+      "commit": "c6f72d2b1b08e347f09891c8a7feaf0e3a2b051c",
+      "date": "2026-11-27",
+      "subject": "refactor(server): the API is served as JSON-RPC alone",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "b2e2fe76cf88978b087d96b98ec6cdf35138999b",
+      "date": "2026-11-27",
+      "subject": "feat(start): the Welcome card names the new effects, transitions and flashes",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "bb79f4e3165630aeb6c66be866d3c6aa3e002ca9",
+      "date": "2026-11-27",
+      "subject": "feat(library): Text and Captions are tabs of their own",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "e57b9cd6f20d7a315ea87b714b8865bcd18046d9",
+      "date": "2026-11-27",
+      "subject": "fix(android): the phone reads the edit through a view of its own",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "42bdb4676d11b436208dee3a73f350119bc83f71",
+      "date": "2026-11-27",
+      "subject": "feat(start): the launch screen's card opens Concat Hub",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "e6f4d31a3d4094635f3c44bd76faf549e898e947",
+      "date": "2026-11-27",
+      "subject": "fix(android): a transition clip is changed by picking another, not by its chain",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "4dbd3ebc44ea378bdf5d4f049acb19d4fd9be069",
+      "date": "2026-11-27",
+      "subject": "refactor: Concat builds for Windows, macOS, Linux and Android",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "a97b33f1d9a4832aa564674bb10de9acbb0ee20a",
+      "date": "2026-11-27",
+      "subject": "feat(library): the Captions tab has an icon of its own",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0fab8e2f1faf861491b720300485034ef6e87ff5",
+      "date": "2026-11-27",
+      "subject": "Version 0.2.13",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "b4d73be30bf88c897822ed04a33e3a449d6864e5",
+      "date": "2026-11-27",
+      "subject": "ci(release): the Linux builds get a swap file for the window crate's compile",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "60b9949a1edb683d056400190c31a7ba6a4e8693",
+      "date": "2026-11-27",
+      "subject": "feat(timeline): a switch in Settings for whether a click in the lanes moves the playhead",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "d87c86b3885db5e7569e1fca6fd3483a85ac8b38",
+      "date": "2026-11-27",
+      "subject": "feat(preview): the preview can take the whole screen",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "22dcbdc776e4906d43a343f309c61e09bdf3c239",
+      "date": "2026-11-27",
+      "subject": "feat(timeline): the playhead snaps as it is scrubbed, with a toolbar button of its own",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "22f99792a19cbe4b9bfafb8b3c01858cb954b15a",
+      "date": "2026-11-29",
+      "subject": "feat(effects): CRT, the picture on an old tube television",
+      "decision": "adapted",
+      "note": "CRT."
+    },
+    {
+      "commit": "94c3e8ae998409bd5fe1474c2305ecba5d38f8ee",
+      "date": "2026-11-29",
+      "subject": "feat(effects): Scan Lines, dark lines over a clean picture",
+      "decision": "adapted",
+      "note": "Scan Lines."
+    },
+    {
+      "commit": "c6874c10765de18df0b8eb0340f05c35e94733ac",
+      "date": "2026-11-29",
+      "subject": "feat(effects): Displace, the picture pushed about by a moving ripple",
+      "decision": "adapted",
+      "note": "Displace."
+    },
+    {
+      "commit": "0101c42c5a8ad214c56e7923fb74afd13554f62e",
+      "date": "2026-11-29",
+      "subject": "fix(projects): the recents list is written whole, so two writes at once never leave it unreadable",
+      "decision": "adapted",
+      "note": "Atomic recents and serialised read-modify-write using existing temporary file machinery."
+    },
+    {
+      "commit": "65cdbc187f4ef748544c38405ce1725bb8757e8a",
+      "date": "2026-11-30",
+      "subject": "fix(media): a waveform that cannot be read says why in the log (#905)",
+      "decision": "adapted",
+      "note": "Log waveform decoder failures."
+    },
+    {
+      "commit": "d65133742920704646d99a46962db6598132dd82",
+      "date": "2026-11-30",
+      "subject": "fix(preview): keys work after the full-screen button, menus fit their rows, a narrow transport keeps its end",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "5f65b4a208f1b459061cb616b509ec860b363b02",
+      "date": "2026-11-30",
+      "subject": "fix(effects): CRT, Scan Lines and Displace ship their cards",
+      "decision": "adapted",
+      "note": "Cards for CRT, Scan Lines and Displace; regenerate at Clovercut dimensions."
+    },
+    {
+      "commit": "1ae0d64a3b27d65cbcbaf5b6359db4a1741cc4fd",
+      "date": "2026-11-30",
+      "subject": "feat(timeline): the playhead moves in steps of a size Settings chooses (#702)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "0d4db308cc3c62de3514f01adb1416bb066e794e",
+      "date": "2026-11-29",
+      "subject": "fix(media): offer .mts and .m2ts in the Import dialog (#886)",
+      "decision": "adapted",
+      "note": "AVCHD picker extensions and regression."
+    },
+    {
+      "commit": "571adc4c580af3a801c3b9e648351d2355fb00f1",
+      "date": "2026-11-30",
+      "subject": "fix(mcp): export_status says a finished job reports the file's picture size, not \"its size\" (#596) (#870)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "92e1e9fc9c13f4270cefe2ad65ffc9c78b3f9921",
+      "date": "2026-11-29",
+      "subject": "fix(windows): offer to remove local model data during Windows uninstall (#874)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "d3b3b3c68f8e5d9be4d74aad5349df86381ce0aa",
+      "date": "2026-11-30",
+      "subject": "fix: restore playback shortcuts after mouse selection (#925)",
+      "decision": "adapted",
+      "note": "Release mouse selection focus so playback shortcuts work."
+    },
+    {
+      "commit": "91f0dc4eff56b02fe727c3267892be97b189150a",
+      "date": "2026-11-30",
+      "subject": "fix(host): save freeze frames as full-resolution lossless PNGs and preserve derived media in clear_cache (#922)",
+      "decision": "adapted",
+      "note": "Full-resolution lossless freeze with colour range and source time mapping; retain stronger cache ownership rules. UI uses shared host helper; no new API freeze method."
+    },
+    {
+      "commit": "2e4912d22633f65993c27d908887d6d8cd52a927",
+      "date": "2026-11-30",
+      "subject": "ci: Bump taiki-e/install-action (#884)",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "076c97763e7cf2101e58653ad4831d45dfcc8d29",
+      "date": "2026-11-30",
+      "subject": "docs(contributing): what we merge",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "b3a831aeb21c418f0d54ae90e24d1af9c854415c",
+      "date": "2026-11-30",
+      "subject": "fix(log): a log nobody reads never stops the process writing it (#917)",
+      "decision": "adapted",
+      "note": "Bounded asynchronous stderr logging and shutdown drain; retain existing worker architecture."
+    },
+    {
+      "commit": "f61bbc8b06d37a0a9867e208c8f3e36752bda372",
+      "date": "2026-11-30",
+      "subject": "docs(contributing): small PRs land quickly, large unannounced ones wait in a backlog",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "1b7eec9dd02c1857eeacd47e920d3586de739168",
+      "date": "2026-11-30",
+      "subject": "docs: concatapp.com in place of concat.standalones.org",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "9b46fc8544c27ea6287e26c54ba0adb807f99426",
+      "date": "2026-11-30",
+      "subject": "fix(preview): a narrow transport keeps its end at every width, and the total shows again",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "dc57831b33f23d145243825b5bed4e771487a2b0",
+      "date": "2026-11-30",
+      "subject": "refactor(window): drop the Slint phone shell",
+      "decision": "deferred-platform",
+      "note": "Native mobile rewrite is outside this desktop integration."
+    },
+    {
+      "commit": "8baa941ae4a8bd9d05f5ff03d6f6c06c07df826a",
+      "date": "2026-11-30",
+      "subject": "build: optimise build scripts and proc macros in every profile",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "58a2b0b6328b31466ef8fe9fde540df8f0a877b7",
+      "date": "2026-11-30",
+      "subject": "build: Rust 1.95 and Slint 1.19.1, with the Skia renderer patch re-applied",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "2a0d298bbae56459dc5e5ecf8c0d964fef0be66e",
+      "date": "2026-11-30",
+      "subject": "feat(infer): one place a model is opened for inference",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "02408718aae8ac1a78a4837b317a680099d9f6b7",
+      "date": "2026-11-30",
+      "subject": "feat(captions): fast captions with every word timed, for English and 24 European languages",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6c92850e0bd65c09e8f9e3c0c7bf64ad9d7e0e3d",
+      "date": "2026-11-30",
+      "subject": "feat(captions): the fast model in Settings and the captions sheet",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "51742c109f8bac90254b5f23f1ad652a9c0b0099",
+      "date": "2026-11-30",
+      "subject": "i18n: the fast captions model's lines in every locale, in English until translated",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "24353adbba90800bb947d1b3bbec43dab23a86eb",
+      "date": "2026-11-30",
+      "subject": "i18n(captions): the fast captions choice in every language",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6d5c3f5218990356ce7b36dc69f47406aaa416d4",
+      "date": "2026-11-30",
+      "subject": "fix(timeline): a narrow tray keeps every tool, the ones that do not fit in a More menu",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "6b99925a6537c2c05c330a32eb54b2a95f9443a5",
+      "date": "2026-11-30",
+      "subject": "build: the quick test profile at level 1, so a full rebuild takes half the time",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "9373b0e76ba6a64e63a61db237736ca763db95aa",
+      "date": "2026-11-30",
+      "subject": "perf(captions): captions on Windows are about 8x faster: whisper.cpp is built optimised",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "8b2986e629d6d8c1dcbc0c8ad298fed6cb0162d1",
+      "date": "2026-11-30",
+      "subject": "fix(build): whisper's shared build links in the quick test profile on Windows",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "a6904077f4267c7902085cc1efa12afe9a0ef919",
+      "date": "2026-11-30",
+      "subject": "feat(captions): whisper on the GPU on Windows, through Vulkan",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "2c4386186fb055cfd432261e127f3f853054b36b",
+      "date": "2026-11-30",
+      "subject": "feat(speech): Kokoro is back, reading English with no espeak underneath (#907)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "e52ae86b6d1025c70fe25add96f32603610f7666",
+      "date": "2026-11-30",
+      "subject": "feat(speech): many voices read Spanish, Italian, Brazilian Portuguese and Hindi (#907)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "21b76dfa13ea891402f0cbee8589d6dafde3622c",
+      "date": "2026-11-30",
+      "subject": "i18n(speech): the many-voices engine is labelled for what it reads today, in every language",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    },
+    {
+      "commit": "5052af58ccc7bf999f6d0ab38ea625f1554eb3b1",
+      "date": "2026-12-01",
+      "subject": "docs(readme): sponsor link carries the referral code",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "b6d34585bf2dd4db8e52d756e2754fb0f38cfaaf",
+      "date": "2026-12-01",
+      "subject": "ci(windows): build under a short drive letter, so whisper's Vulkan shaders compile",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "ebaade31c4d2ba1900ef0ac5cbe903ab97e77fc7",
+      "date": "2026-12-01",
+      "subject": "style: rustfmt the speech and captions work, and Rust 1.95's lints",
+      "decision": "not-selected-repository-or-toolchain",
+      "note": "Upstream repository/build policy or dependency change; current Clovercut toolchain and packaging retained."
+    },
+    {
+      "commit": "437d635d6ecdd43cd6f18337dba365d5b24a53a8",
+      "date": "2026-12-01",
+      "subject": "feat(speech): choose the language, and the many voices offer those that read it (#907)",
+      "decision": "deferred-follow-up",
+      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+    }
+  ]
+}

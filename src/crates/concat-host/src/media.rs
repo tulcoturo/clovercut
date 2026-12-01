@@ -900,8 +900,8 @@ fn poster_moments(project: &str) -> Result<Vec<(String, f64)>, String> {
 /// The picture a freeze of clip `clip_id` holds: the frame `seconds` into
 /// the video at `path`, at its full displayed resolution, written as a
 /// lossless PNG into project `project`'s cache and probed the way an import
-/// is - what `Command::FreezeFrame` takes as its `still`. The window and the
-/// API both freeze through this, so a hold looks the same from either.
+/// is - what `Command::FreezeFrame` takes as its `still`. The window uses
+/// this helper so its hold retains the original picture's resolution.
 pub fn freeze_still(
     project: &str,
     path: &str,

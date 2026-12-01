@@ -7,6 +7,15 @@ media ownership, cancellation, atomic exports and Clovercut's existing UI.
 
 ## Current review
 
+The [1 December selective integration](audits/2026-12-01-upstream-review.md)
+compares Clovercut `fd6f1743` with Concat `437d635d`: 265 new non-merge
+commits since the 16 November delta. It adapts 27 commits wholly or selectively,
+including playback/media safety, persistence, full-resolution freezes,
+16 effects and six transitions. Larger model/runtime migrations remain explicit
+follow-ups. See the [complete decision inventory](audits/data/2026-12-01-upstream-review.json).
+
+### Earlier reviews
+
 Reviewed all 47 additional commits through `4e798b30` on 11 November 2026.
 The [comprehensive upstream audit](audits/2026-11-11-upstream-review.md) breaks down
 the full inventory between `9fcd218b` and `4e798b30` (Concat `v0.2.10+`).
