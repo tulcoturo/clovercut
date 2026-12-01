@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Clovercut contributors
+//! Saved timeline numbers retain their exact value through JSON.
 // Adapted from Concat bcfbeca3.
 use serde_json::{Value, json};
 

@@ -1534,7 +1534,7 @@ mod tests {
         assert_eq!(frozen.kind, concat_project::model::MediaKind::Image);
         assert_eq!(frozen.name, "freeze-c1-250.png");
         assert!(frozen.path.ends_with("freeze-c1-250.png"));
-        assert_eq!(frozen.size, concat_doc::model::Size::new(1440, 810));
+        assert_eq!((frozen.width, frozen.height), (Some(1440), Some(810)));
         assert_eq!(frozen.video_codec.as_deref(), Some("png"));
 
         let png_bytes = std::fs::read(&frozen.path).expect("reads png");
@@ -1552,7 +1552,10 @@ mod tests {
         let small_path = write_clip("small.mp4", 320, 180, [40, 140, 210, 255]);
         let small_frozen =
             freeze_still(&project, &small_path, "c2", 0.0, None).expect("freezes small");
-        assert_eq!(small_frozen.size, concat_doc::model::Size::new(320, 180));
+        assert_eq!(
+            (small_frozen.width, small_frozen.height),
+            (Some(320), Some(180))
+        );
 
         let _ = std::fs::remove_dir_all(&scratch);
     }

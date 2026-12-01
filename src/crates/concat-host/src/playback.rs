@@ -2685,6 +2685,9 @@ mod tests {
         let source = rising_tone(&dir);
         let plain = tone_spec(&source, 0.0, 3.0);
         let playback = std::sync::Arc::new(idle(cached(&plain, &dir)));
+        // Clovercut clears cached audio when the project changes. Seed the
+        // current project as well as its PCM, as the live engine does.
+        *super::locked(&playback.project) = Some(dir.clone());
         playback.set_clips(dir.clone(), vec![plain.clone()]);
 
         let mut treated = plain.clone();
