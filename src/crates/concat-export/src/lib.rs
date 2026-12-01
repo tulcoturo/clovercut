@@ -2254,7 +2254,9 @@ fn render_picture(
                             None,
                             None,
                             ranges.get(&layer.clip).copied(),
-                            !cutouts.get(&layer.clip).is_some_and(|job| job.cuts_background),
+                            !cutouts
+                                .get(&layer.clip)
+                                .is_some_and(|job| job.cuts_background),
                         )
                         .map(Some)
                         .map_err(|error| error.to_string())?;

@@ -264,15 +264,15 @@
       "commit": "8a820c592d5d8c6c52e4e52851dbb93424181f53",
       "date": "2026-11-19",
       "subject": "fix(inspector): Basic / Enhance / Adjust tabs take a click while playing (#835)",
-      "decision": "deferred-follow-up",
-      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+      "decision": "adapted",
+      "note": "Second round: retain inspector section model across playback publication, with Clovercut-specific caption/batch/audio-speed branches and explicit language invalidation."
     },
     {
       "commit": "1eb8675db95c968e12e814225e91172dae17459d",
       "date": "2026-11-19",
       "subject": "fix(ui): a menu's label stops glowing when its popup is dismissed (#834)",
-      "decision": "deferred-follow-up",
-      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+      "decision": "adapted",
+      "note": "Second round: popup open state drives the menu highlight, including Escape/outside dismissal."
     },
     {
       "commit": "0ae9f25c918f05c427d596c89942888054f863ed",
@@ -299,8 +299,8 @@
       "commit": "96984be86a3661cd749dfa0c3ecb17999fe1bf71",
       "date": "2026-11-19",
       "subject": "fix(export): a clip whose sound outlasts its picture holds its last frame instead of leaving a black one at the join (#790)",
-      "decision": "deferred-follow-up",
-      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+      "decision": "adapted",
+      "note": "Second round: hold final source picture through AAC overhang and seek if the feed starts past video end. Retain local cutout/HDR decisions; 24/30 fps end-to-end regression."
     },
     {
       "commit": "6831067b30bafee897151b7a5c32daf75264c4f5",
@@ -698,8 +698,8 @@
       "commit": "7e16f13b45a6f465b5a9fe181a1d141f95faeb52",
       "date": "2026-11-22",
       "subject": "fix(export): an average-bitrate AV1 export opens SVT-AV1 rather than falling back to the slow encoder (#865)",
-      "decision": "deferred-follow-up",
-      "note": "Title and affected subsystem triaged; not implemented or claimed equivalent in this batch. Detailed behavioral adaptation remains a follow-up."
+      "decision": "adapted",
+      "note": "Second round: omit SVT maximum bitrate in average mode; test verifies the encoder actually opened. Close test output before removal on Windows."
     },
     {
       "commit": "f0df6b4b7cb983409c829fbd60498152851d7e09",

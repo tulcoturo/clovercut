@@ -15,3 +15,23 @@ export component PublishProbe inherits Window {
     in property <StartData> start;
     in property <CaptionsSheetData> captions;
 }
+
+import { ConfigPane } from "__CONFIG_PANE__";
+export { ClipKind, SelectedClipData } from "__TIMELINE_MODEL__";
+import { SelectedClipData } from "__TIMELINE_MODEL__";
+import { ContextMenu, MenuItemData } from "__PRIMITIVES__";
+export component EditorControlsProbe inherits Window {
+    width: 640px;
+    height: 900px;
+    in property <SelectedClipData> selected;
+    in property <[MenuItemData]> menu-items;
+    in property <int> menu-token;
+    out property <bool> menu-open: menu.open;
+    ConfigPane { selected: root.selected; }
+    menu := ContextMenu {
+        items: root.menu-items;
+        menu-height: 40px;
+        keyboard: true;
+        token: root.menu-token;
+    }
+}

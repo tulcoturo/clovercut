@@ -9,9 +9,10 @@ media ownership, cancellation, atomic exports and Clovercut's existing UI.
 
 The [1 December selective integration](audits/2026-12-01-upstream-review.md)
 compares Clovercut `fd6f1743` with Concat `437d635d`: 265 new non-merge
-commits since the 16 November delta. It adapts 27 commits wholly or selectively,
+commits since the 16 November delta. It adapts 31 commits wholly or selectively,
 including playback/media safety, persistence, full-resolution freezes,
-16 effects and six transitions. Larger model/runtime migrations remain explicit
+16 effects and six transitions. A second round adds export join/AV1 fixes,
+stable inspector section models and accurate menu dismissal state. Larger model/runtime migrations remain explicit
 follow-ups. See the [complete decision inventory](audits/data/2026-12-01-upstream-review.json).
 
 ### Earlier reviews

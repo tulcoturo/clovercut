@@ -333,8 +333,10 @@ export component ConfigPane inherits Rectangle {
         : root.heading == "Captions" ? ["Captions"]
         : root.heading == "Text" ? ["Text", "Animate"]
         : ["Layer", "Adjust", "Effects"];
-    /// The sections as the dropdown shows them; see `tabs-shown`.
-    property <[string]> sections-shown: root.heading == "Video"
+    // Keep the option model stable while playback republishes selection.
+    property <[string]> sections-shown;
+    pure function section-labels() -> [string] {
+        return root.heading == "Video"
             ? (root.is-shape ? [I18n.t("shapePanel.shape"), I18n.t("configPane.basic"), I18n.t("motion.animate")]
                 : [I18n.t("configPane.basic"), I18n.t("common.enhance"), I18n.t("common.adjust"), I18n.t("motion.animate")])
         : root.heading == "Audio"
@@ -343,6 +345,14 @@ export component ConfigPane inherits Rectangle {
         : root.heading == "Effects" ? [I18n.t("common.effects")]
         : root.heading == "Text" ? [CaptionsLibrary.style-count > 0 ? I18n.t("captions.captions") : I18n.t("common.text"), I18n.t("motion.animate")]
         : [I18n.t("common.layer"), I18n.t("common.adjust"), I18n.t("common.effects")];
+    }
+    property <string> sections-key: root.heading + ":"
+        + (root.is-shape ? "shape" : "") + ":"
+        + (root.is-sound-layer ? "sound-layer" : "") + ":"
+        + (root.cached-batch-volume ? "batch" : "") + ":"
+        + (CaptionsLibrary.style-count > 0 ? "captions" : "") + ":"
+        + I18n.lang;
+    changed sections-key => { root.sections-shown = root.section-labels(); }
 
     // Each tab remembers its own section, so flipping to Audio and back
     // lands on the colour panel you were adjusting. Assigned, never bound,
@@ -393,7 +403,7 @@ export component ConfigPane inherits Rectangle {
             : root.jump-section == "Enhance" || root.jump-section == "AudioEffects" ? 1 : 0);
     }
     changed jump-token => { root.jump(); }
-    init => { root.jump(); if root.is-caption { root.tab = 1; } root.minimum-changed(root.content-minimum); }
+    init => { root.sections-shown = root.section-labels(); root.jump(); if root.is-caption { root.tab = 1; } root.minimum-changed(root.content-minimum); }
 
     Pane {
         // ── details ──────────────────────────────────────────────────────

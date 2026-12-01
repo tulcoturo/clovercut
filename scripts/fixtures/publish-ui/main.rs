@@ -72,7 +72,72 @@ fn main() {
         changes.set(changes.get() + 1)
     });
     assert_eq!(changes.get(), 1, "real dialog edits are published");
+    editor_controls();
     println!(
         "actual publish helpers: unchanged nested models/dialogs retained; real option/current/codec changes published"
     );
+}
+
+fn editor_controls() {
+    use slint::ComponentHandle;
+    use slint::platform::{PointerEventButton, WindowEvent};
+    let app = EditorControlsProbe::new().unwrap();
+    let mut selected = SelectedClipData {
+        present: true,
+        kind: ClipKind::Video,
+        name: "Clip".into(),
+        ..Default::default()
+    };
+    app.set_selected(selected.clone());
+    app.show().unwrap();
+    let enhance =
+        i_slint_backend_testing::ElementHandle::find_by_accessible_label(&app, "common.enhance")
+            .next()
+            .expect("the real inspector's Enhance tab");
+    let at = enhance.absolute_position();
+    let size = enhance.size();
+    let position = slint::LogicalPosition::new(at.x + size.width / 2.0, at.y + size.height / 2.0);
+    app.window()
+        .dispatch_event(WindowEvent::PointerMoved { position });
+    app.window().dispatch_event(WindowEvent::PointerPressed {
+        position,
+        button: PointerEventButton::Left,
+    });
+    for frame in 0..60 {
+        selected.name = format!("Clip at frame {frame}").into();
+        app.set_selected(selected.clone());
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(16));
+    }
+    app.window().dispatch_event(WindowEvent::PointerReleased {
+        position,
+        button: PointerEventButton::Left,
+    });
+    assert!(
+        i_slint_backend_testing::ElementHandle::find_by_element_type_name(&app, "EnhancePanel")
+            .next()
+            .is_some(),
+        "playback publication between press and release must not eat the tab click"
+    );
+    app.set_menu_items(ModelRc::new(VecModel::from(vec![MenuItemData {
+        id: "test".into(),
+        label: "Test".into(),
+        enabled: true,
+        ..Default::default()
+    }])));
+    app.set_menu_token(1);
+    i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(1));
+    assert!(app.get_menu_open(), "the popup reports its open state");
+    app.window().dispatch_event(WindowEvent::KeyPressed {
+        text: slint::platform::Key::Escape.into(),
+    });
+    app.window().dispatch_event(WindowEvent::KeyReleased {
+        text: slint::platform::Key::Escape.into(),
+    });
+    i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(1));
+    assert!(
+        !app.get_menu_open(),
+        "Escape must clear the state driving the menu highlight"
+    );
+    app.hide().unwrap();
+    println!("Inspector press/playback/release and menu dismissal passed");
 }

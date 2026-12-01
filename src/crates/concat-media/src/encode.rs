@@ -2328,6 +2328,7 @@ mod tests {
             .write_frame(&Frame::black(320, 180))
             .expect("writes");
         encoder.finish().expect("finishes");
+        drop(encoder); // Windows requires the file handle closed before removal.
         std::fs::remove_file(path).expect("remove export");
     }
 

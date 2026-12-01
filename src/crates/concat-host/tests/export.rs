@@ -2596,7 +2596,7 @@ fn shots_whose_sound_outlasts_their_picture_leave_no_black_frame() {
         }
         // The monitor too, at every frame the file has.
         let pool = concat_media::ReaderPool::with_defaults();
-        let plan = concat_export::preview_plan(
+        let plan = concat_export::preview_plan_with_canvas(
             &studio.session.flattened_clips(),
             WIDTH,
             HEIGHT,

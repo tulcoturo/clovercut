@@ -6,7 +6,7 @@ Compared Clovercut `fd6f1743` (0.2.7) with Concat `437d635d`, fetched on 1 Decem
 
 Ancestry before integration: **506 ahead / 688 behind**. Those numbers count commits, including merges, already adapted changes and upstream repository policy; they do not count missing features.
 
-The new delta contains **265 non-merge commits**. The [complete inventory](data/2026-12-01-upstream-review.json) records titles and decisions: 27 commits adapted wholly or selectively, five existing/different-architecture cases, 40 repository/toolchain changes not selected, and 193 follow-up entries (30 document migration, 31 mobile, 12 runtime architecture, 24 test/corpus adaptations, 96 other follow-ups). Deferred entries are subsystem/title triage, not a claim that every patch was fully reviewed or that all remaining differences are safe to ignore. Older backlog decisions remain in the previous audits.
+The new delta contains **265 non-merge commits**. The [complete inventory](data/2026-12-01-upstream-review.json) records titles and decisions: 31 commits adapted wholly or selectively, five existing/different-architecture cases, 40 repository/toolchain changes not selected, and 189 follow-up entries (30 document migration, 31 mobile, 12 runtime architecture, 24 test/corpus adaptations, 92 other follow-ups). Deferred entries are subsystem/title triage, not a claim that every patch was fully reviewed or that all remaining differences are safe to ignore. Older backlog decisions remain in the previous audits.
 
 ## Implemented
 
@@ -53,3 +53,16 @@ Native checks on Linux, Rust 1.93.1, with the established `.env.local` FFmpeg/OR
 - `python scripts/check_home_ui.py --offline --suite media` and `--suite effects`: both strict Clippy and execution passed. Exercises real Slint controls: selection/focus/chords, text/timeline isolation, thumbnail hover debounce/retarget/cancel, disabled cards and source-only shelf routing.
 - Full desktop CI (including virtual desktop QA) is [running on production-code snapshot `60c1ff2c`](https://github.com/tulcoturo/clovercut/actions/runs/46672111973); the broader [headless workflow](https://github.com/tulcoturo/clovercut/actions/runs/46671419912) is also pending. Neither is reported as passed. Subsequent cleanup removes a redundant picker-list test and records these results; production behavior is unchanged.
 - Native Windows behavior and the complete generated application are not qualified merely by these Linux engine/isolated UI checks. No release is published by this integration.
+
+## Second round after follow-up
+
+Four further independent fixes were justified after examining the deferred patches in detail:
+
+- `96984be8`: paced export holds the last decoded picture through AAC duration overhang. A feed beginning after video end uses the existing seeking pool. Keep Clovercut's deep-frame/cutout decisions and use its explicit canvas API in the regression. Twelve contiguous clips at both 24 and 30 fps are checked frame by frame in export and preview.
+- `7e16f13b`: average-bitrate AV1 omits the unsupported SVT maximum-rate limit instead of silently falling back to libaom. Test confirms the encoder actually opened; its file handle closes before Windows cleanup.
+- `8a820c59`: hold inspector section option models across repeated playback publication. Preserve Clovercut's caption, batch-volume and Audio Speed branches; explicitly invalidate on language changes.
+- `1eb8675d`: derive menu highlighting from the popup's real open state, so Escape/outside dismissal clears it.
+
+The existing isolated publication suite now also imports and exercises the real inspector and context menu. It presses Enhance, republishes selection for 60 playback ticks, releases the pointer and checks that Enhance opens; then verifies menu open state clears on Escape.
+
+Native regression command for `concat-export`, `concat-media` and `concat-host`: **522 passed, zero failed, 15 ignored** (17 unit/integration/doc-test suites). SVT-AV1 was available and actually used. This is a separate rerun of affected suites, not 522 additional unique tests over the first round.

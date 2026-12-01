@@ -70,6 +70,7 @@ def main():
                 "__SPEED_PANEL__": "inspector/clip-inspector.slint",
                 "__SPEED_GRAPH__": "inspector/speed-ramp.slint",
                 "__INSPECTOR__": "inspector/clip-inspector.slint",
+                "__CONFIG_PANE__": "workspace/config-pane.slint",
                 "__EXPORT__": "dialogs/export.slint",
                 "__SETTINGS__": "dialogs/settings.slint",
                 "__RELINK__": "dialogs/relink.slint",
