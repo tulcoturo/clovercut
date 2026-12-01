@@ -4717,6 +4717,7 @@ impl Studio {
             window as f32,
             columns,
             WAVE_BAR,
+            0.0,
         ));
         let mut waves = self.waves.borrow_mut();
         if waves.len() >= 512 {

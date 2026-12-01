@@ -25,6 +25,7 @@ serde_json.workspace = true
 concat-effects.workspace = true
 concat-host.workspace = true
 clap.workspace = true
+log = "0.4"
 
 [features]
 # `serve --grpc`. Off by default; see concat-server.
