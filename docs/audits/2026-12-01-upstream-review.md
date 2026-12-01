@@ -51,7 +51,7 @@ Native checks on Linux, Rust 1.93.1, with the established `.env.local` FFmpeg/OR
 - Native host `render_cards` built and generated all 22 new cards on the real compositor. `check_bundled_cards.py`: **163 visual packages**, all 480×270. CRT preview visually inspected.
 - Locale and model inventory checks passed. `cargo fmt --all --check` and `git diff --check` passed.
 - `python scripts/check_home_ui.py --offline --suite media` and `--suite effects`: both strict Clippy and execution passed. Exercises real Slint controls: selection/focus/chords, text/timeline isolation, thumbnail hover debounce/retarget/cancel, disabled cards and source-only shelf routing.
-- Full desktop CI (including virtual desktop QA) is [running on production-code snapshot `60c1ff2c`](https://github.com/tulcoturo/clovercut/actions/runs/46672111973); the broader [headless workflow](https://github.com/tulcoturo/clovercut/actions/runs/46671419912) is also pending. Neither is reported as passed. Subsequent cleanup removes a redundant picker-list test and records these results; production behavior is unchanged.
+- The first full desktop CI for `60c1ff2c` [failed before compilation](https://github.com/tulcoturo/clovercut/actions/runs/46672111973): the Ubuntu archive downloads stalled and the System libraries step exceeded its 15-minute timeout. The earlier [headless workflow](https://github.com/tulcoturo/clovercut/actions/runs/46671419912) was cancelled. Neither qualifies the generated app or Windows. Local results above stand separately; the second round is submitted for a fresh remote run.
 - Native Windows behavior and the complete generated application are not qualified merely by these Linux engine/isolated UI checks. No release is published by this integration.
 
 ## Second round after follow-up
@@ -66,3 +66,5 @@ Four further independent fixes were justified after examining the deferred patch
 The existing isolated publication suite now also imports and exercises the real inspector and context menu. It presses Enhance, republishes selection for 60 playback ticks, releases the pointer and checks that Enhance opens; then verifies menu open state clears on Escape.
 
 Native regression command for `concat-export`, `concat-media` and `concat-host`: **522 passed, zero failed, 15 ignored** (17 unit/integration/doc-test suites). SVT-AV1 was available and actually used. This is a separate rerun of affected suites, not 522 additional unique tests over the first round.
+
+Second-round strict Clippy for all targets of `concat-export`, `concat-media` and `concat-host` passed. The expanded isolated publication suite passed strict Clippy and execution, including the inspector press/publication/release and menu Escape checks. Format and whitespace checks passed. Production/test source snapshot: `d5192822`; subsequent report commits do not change that source.
