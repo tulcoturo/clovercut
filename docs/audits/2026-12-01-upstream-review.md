@@ -43,4 +43,11 @@ New cards are generated with the application's actual host painter at **480×270
 
 ## Validation
 
-Validation results are recorded below after the selected source is built and exercised. Native tests source `.env.local` for the established FFmpeg/ORT/Sherpa environment; its contents are not committed. No release is published by this integration.
+Native checks on Linux, Rust 1.93.1, with the established `.env.local` FFmpeg/ORT/Sherpa environment (never committed):
+
+- `cargo test --offline --locked -p concat-effects -p concat-project -p concat-media -p concat-render -p concat-host -p concat-log -j1 -- --test-threads=1`, with `CONCAT_REQUIRE_GPU=1`: **1,017 passed, zero failed, 16 ignored**, across 33 unit/integration/doc-test suites. Ignored tests retain their existing manual/network/platform requirements.
+- Includes continuous tempo/source-clock, unity return and exported MP3 regressions; treatment replacement; no-device wall clock; full-resolution PNG/alpha; concurrent recents; exact float round-trip; all package shader defaults/probes/transitions; and six shared-device compositors drawing 300 frames each without loss.
+- `cargo clippy --offline --locked` for those six crates plus `concat-cli`, all targets, `-D warnings`: passed.
+- Native host `render_cards` built and generated all 22 new cards on the real compositor. `check_bundled_cards.py`: **163 visual packages**, all 480×270. CRT preview visually inspected.
+- Locale and model inventory checks passed. `cargo fmt --all --check` and `git diff --check` passed.
+- Isolated Slint library/effects controls and full desktop CI are tracked separately below. Native Windows behavior and the complete generated application are not qualified merely by these Linux engine checks. No release is published by this integration.

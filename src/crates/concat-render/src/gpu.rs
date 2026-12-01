@@ -443,7 +443,6 @@ fn warp_shaders_optimised() -> bool {
 /// Refuse allocations at 95% of the adapter budget and report device loss
 /// at 99%, allowing existing export recovery to handle memory exhaustion.
 /// These thresholds are used by Vulkan and Direct3D 12; Metal ignores them.
-
 pub const MEMORY_BUDGET: wgpu::MemoryBudgetThresholds = wgpu::MemoryBudgetThresholds {
     for_resource_creation: Some(95),
     for_device_loss: Some(99),
