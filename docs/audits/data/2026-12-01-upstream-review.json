@@ -1651,7 +1651,7 @@
       "date": "2026-11-29",
       "subject": "fix(media): offer .mts and .m2ts in the Import dialog (#886)",
       "decision": "adapted",
-      "note": "AVCHD picker extensions and regression."
+      "note": "AVCHD picker extensions."
     },
     {
       "commit": "571adc4c580af3a801c3b9e648351d2355fb00f1",

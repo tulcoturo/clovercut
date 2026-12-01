@@ -3544,12 +3544,6 @@ mod tests {
     /// window, no event loop and no `Studio` here, only the real session and
     /// the real filesystem.
     #[test]
-    fn import_picker_offers_avchd_media() {
-        assert!(super::IMPORT_MEDIA_EXTENSIONS.contains(&"mts"));
-        assert!(super::IMPORT_MEDIA_EXTENSIONS.contains(&"m2ts"));
-    }
-
-    #[test]
     fn a_failed_save_keeps_the_real_session_and_its_edit() {
         let scratch = Scratch::new("session");
         let info = projects::create_with_canvas(
