@@ -134,7 +134,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     // A crash names the module it happened in on standard error, as the
     // window's does; see concat-host's crash.rs.
     concat_host::crash::catch();
-    match Cli::parse().command {
+    let ran = match Cli::parse().command {
         Command::Probe { path } => probe(&path),
         Command::Render {
             input,
@@ -160,7 +160,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             moment,
         } => preview(&input, &output, &effect, (width, height), progress, moment),
         Command::Check { path } => check(&path),
-    }
+    };
+    log::logger().flush();
+    ran
 }
 
 /// The stdin transport. Every line in is one call; every line out is one

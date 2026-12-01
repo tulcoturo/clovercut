@@ -25,7 +25,8 @@ concat-vision = { path = "crates/concat-vision" }
 concat-log = { path = "crates/concat-log" }
 concat = { path = "crates/concat" }
 
-serde_json = "1"
+# Saved timeline positions must survive reopening without a one-bit drift.
+serde_json = { version = "1", features = ["float_roundtrip"] }
 thiserror = "2"
 clap = { version = "4", features = ["derive", "env"] }
 # JSON Schemas for the API's request types, behind the `schema` features of

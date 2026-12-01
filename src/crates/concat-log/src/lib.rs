@@ -478,6 +478,10 @@ impl log::Log for Logger {
     }
 
     fn flush(&self) {
+        if let Some(console) = &self.console {
+            console.drain(Duration::from_secs(2));
+        }
+        // The file's lines are handed to the system as they are written.
         // Nothing of ours is waiting: each line was handed to the system as
         // it was logged. This asks the system to put it on the disk, which
         // only a machine losing power needs.

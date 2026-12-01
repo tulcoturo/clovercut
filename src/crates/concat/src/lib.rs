@@ -124,6 +124,12 @@ use panes::voiceover::VoiceoverMsg;
 use studio::{ASPECTS, Models, OUTPUTS, RATES, SIZES, Studio};
 use ui::*;
 
+/// Media extensions accepted by the desktop picker.
+const IMPORT_MEDIA_EXTENSIONS: &[&str] = &[
+    "mp4", "mov", "mkv", "webm", "avi", "m4v", "mts", "m2ts", "mp3", "wav", "aac", "m4a", "flac",
+    "ogg", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff", "svg",
+];
+
 /// Opens this run's log file and makes it where the app writes things down.
 ///
 /// Each entry point calls this before [`run`], because each knows where its
@@ -1057,14 +1063,7 @@ fn start(project: Option<std::path::PathBuf>, smoke: bool) -> Result<(), slint::
             }
             host::pick_files_in_project(
                 i18n::t("lib.importMedia"),
-                Some((
-                    i18n::t("common.media"),
-                    &[
-                        "mp4", "mov", "mkv", "webm", "avi", "m4v", "mp3", "wav", "aac", "m4a",
-                        "flac", "ogg", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff",
-                        "svg",
-                    ],
-                )),
+                Some((i18n::t("common.media"), IMPORT_MEDIA_EXTENSIONS)),
                 |studio, _, _, paths| studio.handle(Msg::Media(MediaMsg::Import(paths))),
             );
         });
@@ -3535,6 +3534,12 @@ mod tests {
     /// The gate is what is under test, not a Slint handler: there is no
     /// window, no event loop and no `Studio` here, only the real session and
     /// the real filesystem.
+    #[test]
+    fn import_picker_offers_avchd_media() {
+        assert!(super::IMPORT_MEDIA_EXTENSIONS.contains(&"mts"));
+        assert!(super::IMPORT_MEDIA_EXTENSIONS.contains(&"m2ts"));
+    }
+
     #[test]
     fn a_failed_save_keeps_the_real_session_and_its_edit() {
         let scratch = Scratch::new("session");

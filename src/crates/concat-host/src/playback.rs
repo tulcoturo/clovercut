@@ -1762,7 +1762,6 @@ fn supervise_stream(
                 shared.settle();
                 shared.driven.store(true, Ordering::Relaxed);
 
-
                 // Watch for the two reasons to rebuild: the stream reported
                 // an error, or the default device is no longer the one the
                 // stream was built on (headphones unplugged, output switched
@@ -2444,7 +2443,6 @@ mod tests {
             (waited - (seeded + COAST.as_secs_f64())).abs() < 1e-3,
             "{waited}"
         );
-
     }
 
     #[test]

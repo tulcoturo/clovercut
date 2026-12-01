@@ -430,11 +430,11 @@ impl Temporary {
     /// symlink someone planted and fails rather than sharing a temporary
     /// with another save; a leftover from a crashed run makes it try another
     /// name.
-    fn open(root: &Path) -> Result<Temporary, String> {
+    fn open(root: &Path, name: &str) -> Result<Temporary, String> {
         let mut attempts = 0;
         loop {
             let nonce = NEXT_TEMPORARY.fetch_add(1, Ordering::Relaxed);
-            let path = root.join(format!("{MANIFEST}.saving.{}.{nonce}", std::process::id()));
+            let path = root.join(format!("{name}.saving.{}.{nonce}", std::process::id()));
             match std::fs::OpenOptions::new()
                 .write(true)
                 .create_new(true)
@@ -524,7 +524,7 @@ static NEXT_TEMPORARY: AtomicU64 = AtomicU64::new(0);
 /// loses the project, while a failed rename leaves the previous one intact.
 fn write_manifest(root: &Path, encoded: &[u8]) -> Result<(), String> {
     let manifest = manifest_path(root);
-    let mut temporary = Temporary::open(root)?;
+    let mut temporary = Temporary::open(root, MANIFEST)?;
     temporary.write(encoded)?;
     temporary.commit(&manifest)
 }
@@ -686,6 +686,7 @@ pub fn open(path: &str) -> Result<ProjectInfo, String> {
 
 /// Moves a project to the front of the recents list.
 pub fn remember(config: &Path, project: &ProjectInfo) -> Result<(), String> {
+    let _changing = recents_lock();
     let mut entries = read_recents(config);
     entries.retain(|entry| !same_path(&entry.path, &project.path));
     entries.insert(0, project.clone());
@@ -746,6 +747,7 @@ pub fn recents(config: &Path) -> Vec<Recent> {
 
 /// Removes one project from the list. The folder itself is left alone.
 pub fn forget(config: &Path, path: &str) -> Result<(), String> {
+    let _changing = recents_lock();
     let mut entries = read_recents(config);
     entries.retain(|entry| !same_path(&entry.path, path));
     write_recents(config, &entries)
@@ -760,14 +762,22 @@ fn read_recents(config: &Path) -> Vec<ProjectInfo> {
         .unwrap_or_default()
 }
 
+/// Serialises each recents read/modify/write across the UI and API.
+fn recents_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: Mutex<()> = Mutex::new(());
+    LOCK.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
 fn write_recents(config: &Path, entries: &[ProjectInfo]) -> Result<(), String> {
     std::fs::create_dir_all(config)
         .map_err(|error| format!("could not create {}: {error}", config.display()))?;
 
     let encoded = serde_json::to_vec_pretty(entries)
         .map_err(|error| format!("could not encode the recents list: {error}"))?;
-    std::fs::write(config.join(RECENTS), encoded)
-        .map_err(|error| format!("could not write the recents list: {error}"))
+    let mut temporary = Temporary::open(config, RECENTS)?;
+    temporary.write(&encoded)?;
+    temporary.commit(&config.join(RECENTS))
 }
 
 /// Match the path rules used for bin media: Windows ignores ASCII case and
@@ -905,6 +915,45 @@ mod tests {
     /// A recents list written while the canvas was three channels still
     /// reads, each entry opaque, and a four-channel one keeps its alpha
     /// (#456): a list that failed to read would be an empty Start screen.
+    /// Projects remembered from many threads at once leave a list that
+    /// reads and holds every one of them, and no temporary behind.
+    #[test]
+    fn recents_remembered_at_once_all_land_and_still_read() {
+        let config = PathBuf::from(scratch("recents-at-once"));
+        let threads: Vec<_> = (0..8)
+            .map(|thread| {
+                let config = config.clone();
+                std::thread::spawn(move || {
+                    for round in 0..10 {
+                        let info = ProjectInfo {
+                            path: format!("/projects/{thread}-{round}-{}", "x".repeat(thread * 40)),
+                            name: format!("{thread}-{round}"),
+                            width: 8,
+                            height: 8,
+                            rate_num: 30,
+                            rate_den: 1,
+                            canvas: [0, 0, 0, 255],
+                            opened_at: round,
+                        };
+                        remember(&config, &info).expect("remembers");
+                    }
+                })
+            })
+            .collect();
+        for thread in threads {
+            thread.join().expect("a thread");
+        }
+        let bytes = std::fs::read(config.join(RECENTS)).expect("a list");
+        let read: Vec<ProjectInfo> = serde_json::from_slice(&bytes).expect("reads");
+        assert_eq!(read.len(), 80);
+        let left: Vec<_> = std::fs::read_dir(&config)
+            .expect("the folder")
+            .filter_map(Result::ok)
+            .filter(|entry| entry.file_name().to_string_lossy().contains(".saving."))
+            .collect();
+        assert!(left.is_empty(), "no temporary is left behind");
+    }
+
     #[test]
     fn recents_with_a_three_channel_canvas_still_read() {
         let entry = |canvas: &str| {

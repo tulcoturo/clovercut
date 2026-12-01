@@ -1393,26 +1393,8 @@ impl WgpuCompositor {
     /// opens no device there.
     pub fn on_rung(rung: Rung) -> Option<Self> {
         let Rung { backends, software } = rung;
-<<<<<<< HEAD
-        let mut descriptor = wgpu::InstanceDescriptor {
-            backends,
-            flags: instance_flags(),
-            memory_budget_thresholds: memory_budget(),
-            ..wgpu::InstanceDescriptor::new_without_display_handle()
-        };
-        // FXC, never wgpu's default `Auto`: Concat ships no dxcompiler.dll,
-        // so `Auto` loads whichever one Windows finds on PATH - Obsidian's or
-        // another Electron app's - and a build that does not match wgpu, or
-        // needs instructions the CPU lacks, kills the process at the first
-        // shader (0xc000001d). FXC is in System32 and is what every machine
-        // without a stray DXC already compiles with (#418). WGPU_DX12_COMPILER
-        // still picks another, for trying DXC on a real GPU (#297).
-        descriptor.backend_options.dx12.shader_compiler =
-            wgpu::Dx12Compiler::from_env().unwrap_or(wgpu::Dx12Compiler::Fxc);
-        let instance = wgpu::Instance::new(descriptor);
-=======
         let instance = instance_for(rung);
->>>>>>> e5dc38f9 (fix(gpu): on Windows a preview whose DX12 adapters fail goes to the CPU, never to OpenGL (#875))
+
         {
             let adapter =
                 match pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
